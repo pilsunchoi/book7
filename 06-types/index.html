@@ -1,0 +1,1116 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="6장 유형으로 나눠 측정하기" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book7/06-types/index.html" />
+<meta property="og:site_name" content="기회 불평등의 측정" />
+<meta property="og:description" content="앞 장에서 평균로그편차(MLD)가 전체 불평등을 유형 사이와 유형 안으로 깔끔하게 나누고, 어느 길로 계산해도 같은 답을 낸다는 것을 보았다. 이 장은 그 도구로 이탈리아의 근로소득 데이터에서 기회 불평등을 측정한 Checchi and Peragine (2010)을 따라간다. 이 ..." />
+<meta name="description" content="앞 장에서 평균로그편차(MLD)가 전체 불평등을 유형 사이와 유형 안으로 깔끔하게 나누고, 어느 길로 계산해도 같은 답을 낸다는 것을 보았다. 이 장은 그 도구로 이탈리아의 근로소득 데이터에서 기회 불평등을 측정한 Checchi and Peragine (2010)을 따라간다. 이 ..." />
+
+    <title>6장 유형으로 나눠 측정하기 &#8212; 기회 불평등의 측정</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f5eb68b4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '06-types/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="실습 — 유형으로 나누고, 분위로 나누고" href="python-notebook.html" />
+    <link rel="prev" title="실습 — 불평등을 측정하는 지수" href="../05-indices/python-notebook.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00-preface/index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="기회 불평등의 측정"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="기회 불평등의 측정"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">1부 기본 개념</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01-fairness/index.html">1장 어떤 불평등이 불공정한가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01-fairness/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02-simulation/index.html">2장 같은 사회, 다른 판단</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02-simulation/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03-effort/index.html">3장 같은 출발선의 사람끼리 비교하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03-effort/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04-policy/index.html">4장 기회를 평등하게 하는 정책</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04-policy/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">2부 측정 도구</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05-indices/index.html">5장 불평등을 측정하는 지수</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05-indices/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">6장 유형으로 나눠 측정하기</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07-regression/index.html">7장 회귀분석으로 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07-regression/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08-dominance/index.html">8장 분포를 통째로 비교하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08-dominance/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09-pitfalls/index.html">9장 측정의 함정</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09-pitfalls/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">3부 여러 분야에 적용</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10-income/index.html">10장 소득: 나라마다 얼마나 다른가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10-income/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../11-education/index.html">11장 교육: 시험 점수의 출발선</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../11-education/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../12-health/index.html">12장 건강: 타고난 것과 사는 방식</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../12-health/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../13-ethnicity/index.html">13장 인종·민족·이민: 출신이 만드는 기회의 차이</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../13-ethnicity/python-notebook.html">실습 — 출신이 만드는 기회의 차이</a></li>
+
+
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">4부 측정의 쓰임과 한계</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../14-development/index.html">14장 기회의 평등으로 경제 발전을 새롭게 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../14-development/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../15-conclusion/index.html">15장 맺음: 기회 불평등을 측정한다는 것</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../15-conclusion/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">덧붙이며</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../16-roemer/index.html">덧붙이며: John Roemer — 기회의 평등을 계산한 사람</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../16-roemer/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book7" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/06-types/index.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6장 유형으로 나눠 측정하기</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 같은 부모 학력, 다른 소득</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 원 연구와 시뮬레이션 데이터</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">원 연구의 데이터</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">시뮬레이션 데이터</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">3. 사전 접근 — 유형 평균의 불평등</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">유형 평균으로 바꾸기</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">두 길로 확인하기</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">4. 노력을 어떻게 측정하나 — 유형 안의 분위</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">스무 개의 분위 구간</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">분위는 노력을 얼마나 잘 잡나</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">분위마다의 평균 소득</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">5. 사후 접근 — 같은 분위 안의 불평등</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">세 단계</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">어느 분위에서 큰가</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">6. 두 접근이 다른 답을 낼 때</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">두 사회</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">두 보상 원칙</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">7. 원 연구와 비교</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">8. 유형을 덜 나누면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">9. 다른 분야에서</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">직접 해 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">참고문헌</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>6장 유형으로 나눠 측정하기<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>앞 장에서 평균로그편차(MLD)가 전체 불평등을 유형 사이와 유형 안으로 깔끔하게 나누고, 어느 길로 계산해도 같은 답을 낸다는 것을 보았다. 이 장은 그 도구로 이탈리아의 근로소득 데이터에서 기회 불평등을 측정한 Checchi and Peragine (2010)을 따라간다. 이 연구는 기회 불평등을 두 번 측정한다. 한 번은 유형의 평균 소득이 얼마나 다른지를, 다른 한 번은 같은 정도로 노력한 사람들 사이에서 환경에 따라 소득이 얼마나 다른지를 측정한다. 정책의 기준으로 만난 사전과 사후의 구분이 여기서는 측정 방법의 구분이 된다(4장). 이 장의 길잡이는 Roemer and Trannoy (2016)의 6.3.1절과 6.3.2절이다.</p>
+<section id="id2">
+<h2>1. 같은 부모 학력, 다른 소득<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>이탈리아에서 부모가 초등학교까지만 다닌 두 사람이 한 사람은 밀라노가 있는 북부에, 다른 한 사람은 나폴리가 있는 남부에 산다고 하자. Checchi and Peragine (2010)의 데이터에서 이런 사람들의 평균 근로소득은 북부가 3,972만 리라, 중남부가 3,594만 리라다. 2000년 물가로 북부 쪽이 약 2만 유로다. 성별과 경력의 차이는 미리 제거한 값이므로, 이 차이는 사는 곳에서 생긴 것이다.</p>
+<p>같은 북부 안에서도 부모가 학교를 다니지 않은 사람의 평균은 3,702만 리라이고, 부모 가운데 한 사람이라도 대학을 나온 사람의 평균은 5,542만 리라다. 1.5배 차이다. 그러나 같은 북부, 같은 초등 학력 부모를 둔 사람들 사이에서도 소득의 표준편차가 1,547만 리라다. 평균의 차이보다 같은 유형 안의 차이가 훨씬 크다. 그렇다면 근로소득 불평등 가운데 환경 때문에 생긴 몫은 얼마일까? 원 연구의 답은 북부가 약 20분의 1, 중남부가 약 10분의 1이다.</p>
+</section>
+<section id="id3">
+<h2>2. 원 연구와 시뮬레이션 데이터<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p><strong>연구 소개: Checchi and Peragine (2010)의 이탈리아 기회 불평등</strong></p>
+<ul class="simple">
+<li><p>나라와 데이터: 이탈리아, 이탈리아 은행의 가계 소득·자산 조사(Survey on Household Income and Wealth, SHIW) 1993·1995·1998·2000년</p></li>
+<li><p>대상: 임금 근로소득이 있는 사람 18,024명(북부 8,468명, 중남부 9,556명)</p></li>
+<li><p>결과: 연 근로소득(세전, 2000년 물가, 천 리라). 성별, 경력, 조사 연도의 효과를 회귀로 제거한 값</p></li>
+<li><p>환경(유형): 부모 가운데 높은 학력 다섯 범주 × 권역 두 개 = 유형 10개</p></li>
+<li><p>방법: MLD로 사전(유형) 접근과 사후(분위 구간) 접근의 기회 불평등을 모두 계산한다. 사후 접근에서는 유형마다 소득을 20개 분위로 나눈다.</p></li>
+<li><p>핵심 결과: 기회 불평등은 중남부가 북부의 약 두 배다. 근로소득 불평등 가운데 기회 불평등의 몫은 중남부가 약 10분의 1, 북부가 약 20분의 1이다. 중남부의 기회 불평등은 소득이 낮은 분위에 몰려 있다.</p></li>
+</ul>
+</div></blockquote>
+<p>이 장은 원 논문의 워킹페이퍼판(Checchi and Peragine, 2005)의 숫자를 사용한다. 학술지판(2010)과의 차이는 뒤에서 다룬다.</p>
+<section id="id4">
+<h3>원 연구의 데이터<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>원 연구는 SHIW에서 부모의 학력을 묻기 시작한 1993년부터 네 번의 조사를 합치고, 소득을 믿기 어려운 자영업자를 빼 임금 근로자만 남겼다. 기회 불평등은 권역마다 따로 계산해 비교한다. 결과는 “평균적인 성별과 경력을 가진 사람이라면 벌었을 소득”이다. 이렇게 하면 세전 소득의 MLD가 북부 0.152, 중남부 0.191에서 0.068과 0.088로 절반 아래로 줄어든다. 이 처리에는 판단이 들어 있다. 성별에 따른 소득 차이는 본인이 선택할 수 없으니 환경으로 볼 수도 있지만, 이렇게 제거하면 기회 불평등에도 노력 불평등에도 들어가지 않고 계산에서 빠진다.</p>
+</section>
+<section id="id5">
+<h3>시뮬레이션 데이터<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>SHIW는 연구 목적으로만 사용할 수 있어 이 책에 데이터를 포함할 수 없다. 그래서 실습은 원 연구의 구조를 본뜬 시뮬레이션 데이터를 만든다.</p>
+<ul class="simple">
+<li><p>유형마다 사람 수와 평균 소득을 원 연구의 표와 같게 한다.</p></li>
+<li><p>각 사람에게 노력 <span class="math notranslate nohighlight">\(e\)</span>와 운 <span class="math notranslate nohighlight">\(\varepsilon\)</span>을 평균 0, 표준편차 1인 정규분포에서 뽑아 준다. 노력의 분포는 모든 유형에서 같다.</p></li>
+<li><p>로그 소득은 유형마다 정한 중심값 <span class="math notranslate nohighlight">\(m_t\)</span>에, 노력과 운을 섞은 값에 유형마다 정한 퍼짐 <span class="math notranslate nohighlight">\(s_t\)</span>를 곱한 것을 더한 값이다.</p></li>
+</ul>
+<div class="math notranslate nohighlight">
+\[\ln y_i = m_t + s_t\,(0.9\,e_i + 0.44\,\varepsilon_i)\]</div>
+<ul class="simple">
+<li><p>0.9와 0.44는 유형 안에서 로그 소득 분산의 약 81%를 노력이, 약 19%를 운이 만들도록 선택한 값이다(<span class="math notranslate nohighlight">\(0.9^2 + 0.44^2 \approx 1\)</span>).</p></li>
+<li><p>퍼짐 <span class="math notranslate nohighlight">\(s_t\)</span>는 원 연구가 보고한 분위별 평균 소득의 모양을 따랐다. 중남부에서는 부모 학력이 낮은 유형일수록, 북부에서는 부모 학력이 높은 유형일수록 소득이 넓게 퍼진다.</p></li>
+</ul>
+<p>현실 데이터에서는 볼 수 없는 각 사람의 노력을 알고 있으므로, 원 연구가 노력을 측정하는 방법이 얼마나 잘 맞는지 확인할 수 있다.</p>
+<p>표 6-1에서 시뮬레이션 데이터의 평균은 원 연구와 대부분 1% 안팎에서 맞는다. 같은 부모 학력이면 북부가 높고, 그 차이는 부모가 학교를 다니지 않은 사람에서 19%, 대학을 나온 사람에서 6%다.</p>
+<p><strong>표 6-1. 유형별 사람 수와 평균 근로소득(천 리라)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>부모 학력</p></th>
+<th class="head text-right"><p>북부 사람 수</p></th>
+<th class="head text-right"><p>북부 원 연구</p></th>
+<th class="head text-right"><p>북부 시뮬레이션 데이터</p></th>
+<th class="head text-right"><p>중남부 사람 수</p></th>
+<th class="head text-right"><p>중남부 원 연구</p></th>
+<th class="head text-right"><p>중남부 시뮬레이션 데이터</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>학교 안 다님</p></td>
+<td class="text-right"><p>806</p></td>
+<td class="text-right"><p>37,016</p></td>
+<td class="text-right"><p>36,982</p></td>
+<td class="text-right"><p>1,837</p></td>
+<td class="text-right"><p>31,120</p></td>
+<td class="text-right"><p>30,804</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>초등</p></td>
+<td class="text-right"><p>4,582</p></td>
+<td class="text-right"><p>39,718</p></td>
+<td class="text-right"><p>39,923</p></td>
+<td class="text-right"><p>4,934</p></td>
+<td class="text-right"><p>35,943</p></td>
+<td class="text-right"><p>35,977</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>중학</p></td>
+<td class="text-right"><p>1,700</p></td>
+<td class="text-right"><p>43,354</p></td>
+<td class="text-right"><p>43,686</p></td>
+<td class="text-right"><p>1,451</p></td>
+<td class="text-right"><p>39,110</p></td>
+<td class="text-right"><p>39,383</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>고등</p></td>
+<td class="text-right"><p>1,072</p></td>
+<td class="text-right"><p>47,790</p></td>
+<td class="text-right"><p>47,969</p></td>
+<td class="text-right"><p>991</p></td>
+<td class="text-right"><p>44,430</p></td>
+<td class="text-right"><p>44,873</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>대학</p></td>
+<td class="text-right"><p>308</p></td>
+<td class="text-right"><p>55,420</p></td>
+<td class="text-right"><p>56,841</p></td>
+<td class="text-right"><p>343</p></td>
+<td class="text-right"><p>52,241</p></td>
+<td class="text-right"><p>51,863</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 원 연구의 평균은 성별, 경력, 조사 연도의 효과를 제거한 소득의 평균이다.<br />
+자료: 원 연구는 Checchi and Peragine (2005)의 표 2. 실습은 시뮬레이션 데이터(6장 실습 코드 1절).</p>
+<p>그림 6-1은 시뮬레이션 데이터에서 유형마다 소득 분포를 상자 그림으로 그린 것이다. 부모 학력이 높을수록 상자가 위로 올라가지만, 상자들이 크게 겹친다. 부모가 학교를 다니지 않은 사람 가운데에도 부모가 대학을 나온 사람의 중위값보다 많이 버는 사람이 적지 않다.</p>
+<p><strong>그림 6-1. 유형마다의 소득 분포</strong></p>
+<a class="reference internal image-reference" href="../_images/type-distributions.png"><img alt="../_images/type-distributions.png" src="../_images/type-distributions.png" style="width: 700px;" />
+</a>
+<p>주: 상자는 가운데 50%의 범위이고, 상자 안의 가로선은 중위값, 마름모는 평균이다. 위아래 선은 상자 길이의 1.5배 안에 있는 가장 먼 값까지 그렸고, 그 바깥의 값은 그리지 않았다.<br />
+자료: 시뮬레이션 데이터(6장 실습 코드 2절).</p>
+</section>
+</section>
+<section id="id6">
+<h2>3. 사전 접근 — 유형 평균의 불평등<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<section id="id7">
+<h3>유형 평균으로 바꾸기<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>사전 접근은 “어느 유형에 태어나느냐에 따라 예상할 수 있는 소득이 다른가”를 묻는다. Van de gaer의 기준(4장)과 같은 생각이다. 유형의 평균 소득이 그 유형에 태어난 사람이 예상할 수 있는 소득이므로, 유형의 평균이 서로 다르면 기회가 불평등하다.</p>
+<p>계산은 앞 장에서 본 것과 같다(5장 6절). 각 사람의 소득을 그 사람이 속한 유형의 평균으로 바꾸면 유형 안의 차이는 사라지고 유형 사이의 차이만 남는다. 이 분포를 유형 평균 분포라고 부르자. 원 연구는 이것을 <span class="math notranslate nohighlight">\(X_B\)</span>라고 쓴다(<span class="math notranslate nohighlight">\(B\)</span>는 between, 사이). 그러면 다음과 같다.</p>
+<ul class="simple">
+<li><p>기회 불평등 = 유형 평균 분포의 MLD</p></li>
+<li><p>노력 불평등 = 전체 MLD − 기회 불평등</p></li>
+</ul>
+<p>원 연구는 유형 안의 차이를 모두 노력의 몫으로 본다. 표 6-2는 시뮬레이션 데이터로 계산한 결과다.</p>
+<p><strong>표 6-2. 사전 접근으로 나눈 근로소득 불평등(MLD)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>권역</p></th>
+<th class="head text-right"><p>전체</p></th>
+<th class="head text-right"><p>기회 불평등</p></th>
+<th class="head text-right"><p>노력 불평등</p></th>
+<th class="head text-right"><p>기회 불평등 비율</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>북부</p></td>
+<td class="text-right"><p>0.0677</p></td>
+<td class="text-right"><p>0.0046</p></td>
+<td class="text-right"><p>0.0631</p></td>
+<td class="text-right"><p>6.8%</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>중남부</p></td>
+<td class="text-right"><p>0.0866</p></td>
+<td class="text-right"><p>0.0079</p></td>
+<td class="text-right"><p>0.0787</p></td>
+<td class="text-right"><p>9.1%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 기회 불평등 비율은 기회 불평등을 전체로 나눈 값이다.<br />
+자료: 시뮬레이션 데이터(6장 실습 코드 4절).</p>
+<p>중남부의 기회 불평등은 북부의 1.7배이고 몫도 더 크지만, 두 권역 모두 10%에 못 미친다. 그림 6-1에서 본 대로 유형 안의 차이가 훨씬 크기 때문이다. 전체 MLD가 작은 것은 성별과 경력의 차이를 미리 제거했고 임금 근로자만 보기 때문이므로, 다른 연구와 바로 비교하면 안 된다.</p>
+</section>
+<section id="id8">
+<h3>두 길로 확인하기<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>유형 사이의 차이를 지운 분포(<span class="math notranslate nohighlight">\(X_W\)</span>, <span class="math notranslate nohighlight">\(W\)</span>는 within, 안)의 MLD도 북부 0.0631, 중남부 0.0787로 표 6-2의 노력 불평등과 같다. MLD가 경로 독립적이기 때문이다(5장 7절). 원 연구는 Foster and Shneyerov (2000)를 들어 이 성질을 MLD를 선택한 까닭으로 적었다.</p>
+<p>유형 평균 분포의 MLD는 직접 불공정이기도 하다. Roemer는 직접 불공정을 덜 엄격한 측정이라고 말한다. 유형의 평균만 같으면 기회의 평등이 이루어졌다고 보기 때문이다. Roemer and Trannoy (2016)가 보여 주는 식은 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[\text{MLD}(X_B) = \sum_{t} f_t \ln\frac{\mu}{\mu_t}\]</div>
+<p>여기에서 <span class="math notranslate nohighlight">\(f_t\)</span>는 유형 <span class="math notranslate nohighlight">\(t\)</span>의 비중, <span class="math notranslate nohighlight">\(\mu_t\)</span>는 유형 평균, <span class="math notranslate nohighlight">\(\mu\)</span>는 전체 평균이다. 원 연구 표 2의 사람 수와 평균으로 계산하면 북부 0.00429, 중남부 0.00742가 나와, 원 연구가 보고한 값과 소수 다섯째 자리까지 같다. 다른 연구의 표에서 사람 수와 평균만 얻어도 다시 계산해 볼 수 있다.</p>
+</section>
+</section>
+<section id="id9">
+<h2>4. 노력을 어떻게 측정하나 — 유형 안의 분위<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<section id="id10">
+<h3>스무 개의 분위 구간<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<p>사후 접근은 같은 정도로 노력한 사람끼리 비교하지만, 노력은 데이터에 없다. 원 연구는 노력의 수준 대신 자기 유형 안의 순위, 즉 노력의 정도를 유형 안 소득의 순위로 측정하는 Roemer의 방법을 따랐다(3장 5절).</p>
+<p>원 연구는 각 유형의 소득을 20개 분위로 나누고(분위 1은 유형 안에서 소득이 가장 낮은 5%), 유형이 달라도 같은 분위에 든 사람들, 즉 분위 구간(3장 6절)은 같은 노력의 정도를 들였다고 보았다. 권역마다 사람들은 행은 유형, 열은 분위 구간인 100개의 칸으로 나뉜다.</p>
+</section>
+<section id="id11">
+<h3>분위는 노력을 얼마나 잘 잡나<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<p>그림 6-2는 중남부의 두 유형에서 분위마다 진짜 노력의 평균을 그린 것이다.</p>
+<p><strong>그림 6-2. 소득 분위와 진짜 노력</strong></p>
+<a class="reference internal image-reference" href="../_images/quantile-effort.png"><img alt="../_images/quantile-effort.png" src="../_images/quantile-effort.png" style="width: 484px;" />
+</a>
+<p>주: 중남부의 두 유형이다. 진짜 노력은 시뮬레이션 데이터를 만들 때 뽑은 값이고, 평균 0, 표준편차 1이다.<br />
+자료: 시뮬레이션 데이터(6장 실습 코드 5절).</p>
+<p>분위 1의 노력 평균은 −2.0과 −1.8이고, 분위 20은 1.9와 1.8이다. 두 유형의 선이 거의 겹치므로, 같은 분위에 든 사람들은 유형이 달라도 평균적으로 비슷한 노력을 들였다. 데이터 전체에서 분위와 진짜 노력의 상관계수(correlation coefficient, 3장 7절)는 0.88이다. 1이 아닌 것은 원 연구의 방법이 노력과 구별하지 못하는 운 때문이다. 운의 몫을 약 19%로 작게 잡아서 상관이 높게 나왔고, 현실 데이터에서는 이 그림을 그릴 수 없다.</p>
+</section>
+<section id="id12">
+<h3>분위마다의 평균 소득<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<p>그림 6-3은 유형마다 분위별 평균 소득을 이은 선, 즉 분위수 함수를 스무 개의 점으로 그린 것이다. 같은 세로줄(분위)에 있는 점들이 같은 정도로 노력한 사람들이다.</p>
+<p><strong>그림 6-3. 유형마다 분위별 평균 소득</strong></p>
+<a class="reference internal image-reference" href="../_images/quantile-incomes.png"><img alt="../_images/quantile-incomes.png" src="../_images/quantile-incomes.png" style="width: 700px;" />
+</a>
+<p>자료: 시뮬레이션 데이터(6장 실습 코드 5절).</p>
+<p>두 권역 모두 선이 부모 학력 순서대로 쌓인다. 같은 노력의 정도에서도 부모 학력이 높으면 소득이 높다. 원 연구는 실제 데이터의 모든 칸에서 이 순서가 지켜졌다고 보고했다(시뮬레이션 데이터에서는 선들이 붙어 있는 북부 분위 1에서 한 군데 우연히 바뀐다). 그러나 모양은 다르다. 북부에서는 낮은 분위에서 선들이 거의 붙어 있다가 높은 분위로 갈수록 벌어진다. 분위 1의 평균은 부모 학력에 따라 1,860만~2,260만 리라이고, 분위 20은 7,190만~1억 1,630만 리라다. 중남부는 반대로 낮은 분위에서 선 사이가 넓다. 분위 1의 평균이 부모가 학교를 다니지 않은 유형은 1,120만 리라, 대학을 나온 유형은 2,300만 리라로 두 배 차이다.</p>
+</section>
+</section>
+<section id="id13">
+<h2>5. 사후 접근 — 같은 분위 안의 불평등<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<section id="id14">
+<h3>세 단계<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<p>사후 접근에서 기회 불평등은 분위 구간 안의 불평등, 즉 같은 노력의 정도를 들였는데 환경 때문에 소득이 다른 만큼이다. Roemer의 기준과 같은 생각이다. 원 연구의 계산은 세 단계다.</p>
+<ol class="arabic simple">
+<li><p>각 사람의 소득을 그 사람이 속한 칸(유형 × 분위)의 평균으로 바꾼다. 이 분포를 칸 평균 분포라고 부르자. 원 연구는 <span class="math notranslate nohighlight">\(X_S\)</span>라고 쓴다(<span class="math notranslate nohighlight">\(S\)</span>는 smoothing, 매끈하게 하기). 같은 칸 안의 차이는 노력의 정도로도 환경으로도 구별할 수 없으므로 버린다.</p></li>
+<li><p>칸 평균 분포에서 각 사람의 소득을 그 분위 구간의 평균으로 다시 바꾼다. 이 분포를 분위 평균 분포라고 부르자. 원 연구는 <span class="math notranslate nohighlight">\(X_{BS}\)</span>라고 쓴다. 여기에는 분위 구간 사이의 차이, 즉 노력의 차이만 남는다.</p></li>
+<li><p>기회 불평등 = 칸 평균 분포의 MLD − 분위 평균 분포의 MLD</p></li>
+</ol>
+<p>1단계에는 까닭이 있다. Roemer는 행은 유형, 열은 노력의 정도인 표로 측정하는 방법이 환경과 노력만 알면 결과가 정해질 때만 맞으므로, 결과를 환경과 노력으로 예측한 값으로 바꿔야 한다고 말한다(예측값은 7장). 칸 평균으로 바꾸면 같은 칸의 사람들이 같은 결과를 받으므로 이 조건이 맞춰진다. 3단계의 뺄셈은 공정성 격차와 같은 생각이다. 환경의 차이를 지운 분포의 MLD를 빼고 남은 것을 기회 불평등으로 본다.</p>
+<p>표 6-3에서 보듯이 사후 접근에서도 중남부의 기회 불평등이 북부의 두 배를 넘는다. 비율은 중남부 11.1%, 북부 6.3%로, 원 연구가 말한 “약 10분의 1, 약 20분의 1”과 비슷하다.</p>
+<p><strong>표 6-3. 사후 접근으로 나눈 근로소득 불평등(MLD)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>권역</p></th>
+<th class="head text-right"><p>칸 평균 분포</p></th>
+<th class="head text-right"><p>노력 불평등</p></th>
+<th class="head text-right"><p>기회 불평등</p></th>
+<th class="head text-right"><p>기회 불평등 비율</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>북부</p></td>
+<td class="text-right"><p>0.0668</p></td>
+<td class="text-right"><p>0.0626</p></td>
+<td class="text-right"><p>0.0042</p></td>
+<td class="text-right"><p>6.3%</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>중남부</p></td>
+<td class="text-right"><p>0.0852</p></td>
+<td class="text-right"><p>0.0758</p></td>
+<td class="text-right"><p>0.0094</p></td>
+<td class="text-right"><p>11.1%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 노력 불평등은 분위 평균 분포의 MLD이고, 기회 불평등은 칸 평균 분포의 MLD에서 노력 불평등을 뺀 값이다. 기회 불평등 비율은 기회 불평등을 칸 평균 분포의 MLD로 나눈 값이다.<br />
+자료: 시뮬레이션 데이터(6장 실습 코드 6절).</p>
+</section>
+<section id="id15">
+<h3>어느 분위에서 큰가<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<p>분위 구간 하나 안에서 칸 평균 분포의 MLD를 구하면 어느 노력의 정도에서 환경의 차이가 큰지 보인다. 그림 6-4는 그 값을 분위마다 그린 것이다.</p>
+<p><strong>그림 6-4. 분위 구간 안의 기회 불평등</strong></p>
+<a class="reference internal image-reference" href="../_images/tranche-mld.png"><img alt="../_images/tranche-mld.png" src="../_images/tranche-mld.png" style="width: 484px;" />
+</a>
+<p>주: 분위 구간마다 그 안에 든 사람들의 칸 평균 소득으로 MLD를 계산했다.<br />
+자료: 시뮬레이션 데이터(6장 실습 코드 6절).</p>
+<p>중남부의 기회 불평등은 낮은 분위에 몰려 있다. 분위 1에서 0.0162이고, 분위가 올라갈수록 줄어 분위 20에서는 0.0032다. 노력을 적게 들였거나 운이 나빴던 사람에게 부모의 배경이 특히 크게 작용한다는 뜻이다. 북부는 반대로 분위가 올라갈수록 커져, 분위 18부터는 중남부보다 크다. 원 연구의 그림 1도 같은 모양이었다. 시뮬레이션 데이터는 유형마다 퍼짐 <span class="math notranslate nohighlight">\(s_t\)</span>를 다르게 둔 것만으로 이 모양을 만든다.</p>
+</section>
+</section>
+<section id="id16">
+<h2>6. 두 접근이 다른 답을 낼 때<a class="headerlink" href="#id16" title="Link to this heading">#</a></h2>
+<section id="id17">
+<h3>두 사회<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<p>두 접근이 늘 비슷한 답을 내지는 않는다. 원 연구는 부모 학력 세 유형과 노력 두 수준이 있고 칸마다 한 사람씩 있는 두 사회로 이것을 보여 주었다(표 6-4). 사회 1에서는 부모 학력과 노력이 따로따로 소득을 더한다. 사회 2에서는 노력을 적게 들이면 부모 학력이 아무 소용이 없고, 노력을 많이 들일 때만 부모 학력이 영향을 미친다.</p>
+<p><strong>표 6-4. 두 사회의 소득</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>부모 학력</p></th>
+<th class="head text-right"><p>사회 1, 노력 낮음</p></th>
+<th class="head text-right"><p>사회 1, 노력 높음</p></th>
+<th class="head text-right"><p>사회 2, 노력 낮음</p></th>
+<th class="head text-right"><p>사회 2, 노력 높음</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>학교 안 다님</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>20</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>초등</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>30</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>40</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>중등</p></td>
+<td class="text-right"><p>30</p></td>
+<td class="text-right"><p>40</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>60</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>자료: Checchi and Peragine (2005)의 3.1절.</p>
+<p>그림 6-5에서 사회 1의 세 선은 평행하고, 사회 2의 세 선은 왼쪽 한 점에서 출발해 부채처럼 벌어진다.</p>
+<p><strong>그림 6-5. 두 사회</strong></p>
+<a class="reference internal image-reference" href="../_images/two-societies.png"><img alt="../_images/two-societies.png" src="../_images/two-societies.png" style="width: 700px;" />
+</a>
+<p>주: 실제 데이터가 아니라 Checchi and Peragine (2005)의 3.1절에 나오는 가상의 예다.</p>
+<p>표 6-5는 두 사회에서 두 접근의 기회 불평등을 계산한 것이다.</p>
+<p><strong>표 6-5. 두 사회의 기회 불평등(MLD)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>항목</p></th>
+<th class="head text-right"><p>사회 1</p></th>
+<th class="head text-right"><p>사회 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>유형 평균(학교 안 다님, 초등, 중등)</p></td>
+<td class="text-right"><p>15, 25, 35</p></td>
+<td class="text-right"><p>15, 25, 35</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>사전 기회 불평등(유형 평균 분포의 MLD)</p></td>
+<td class="text-right"><p>0.0581</p></td>
+<td class="text-right"><p>0.0581</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>노력 낮음 열의 MLD</p></td>
+<td class="text-right"><p>0.0959</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>노력 높음 열의 MLD</p></td>
+<td class="text-right"><p>0.0393</p></td>
+<td class="text-right"><p>0.0959</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>사후 기회 불평등(전체 MLD − 분위 평균 분포의 MLD)</p></td>
+<td class="text-right"><p>0.0676</p></td>
+<td class="text-right"><p>0.0479</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>전체 MLD</p></td>
+<td class="text-right"><p>0.0880</p></td>
+<td class="text-right"><p>0.2711</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 사후 기회 불평등은 칸마다 한 사람이므로 전체 분포에서 바로 계산했다.<br />
+자료: 시뮬레이션 데이터(6장 실습 코드 7절).</p>
+<p>유형 평균이 두 사회 모두 15, 25, 35이므로 사전 접근으로는 기회 불평등이 똑같다. 사후 접근으로는 사회 2가 더 평등하고, 이 순서는 지수나 가중치를 바꿔도 변하지 않는다. 사회 2의 노력 높음 열(20, 40, 60)은 사회 1의 노력 낮음 열(10, 20, 30)의 두 배라 크기 불변(5장 3절)인 지수로는 불평등이 같고, 사회 2의 노력 낮음 열에는 불평등이 없기 때문이다. 그런데 전체 MLD는 노력의 대가가 큰 사회 2가 세 배쯤 크다. 결과의 불평등이 큰 사회가 사후 접근으로는 기회가 더 평등한 사회일 수 있다.</p>
+</section>
+<section id="id18">
+<h3>두 보상 원칙<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<p>두 접근의 차이는 계산의 차이가 아니라 생각의 차이다. Roemer and Trannoy (2016)는 보상 원칙(4장 2절)을 사후와 사전의 두 방향으로 나눠 정리한다.</p>
+<p><strong>분위 구간 보상 원칙.</strong> 표의 각 열, 즉 같은 노력의 정도에 있는 사람들의 결과가 서로 같을수록 좋다. 다른 것이 그대로일 때 어느 열에서든 유형 사이의 차이가 줄면 기회의 평등이 나아진 것이다. 사후 접근이 이 원칙을 따른다.</p>
+<p><strong>유형 보상 원칙.</strong> 한 유형이 다른 유형보다 분명히 유리하면, 유리한 유형에서 불리한 유형으로 자원을 옮기는 것이 좋다. 여기서 “분명히 유리하다”는 한 유형의 결과 분포가 다른 유형의 분포보다 어느 수준에서나 위에 있다는 뜻이다(1차 확률적 지배. 3장 3절에서 미리 보았고 8장에서 정의한다). 사전 접근이 이 원칙을 따른다. Roemer and Trannoy (2016)는 Lefranc et al. (2009)을 들어 이 원칙을 위험까지 고려하도록 넓힐 수 있다고 말한다. 두 유형의 평균이 같아도 한쪽의 분산이 더 크면, 위험을 싫어하는 사람은 분산이 작은 쪽에 속하기를 바랄 것이기 때문이다.</p>
+<p>Fleurbaey and Peragine (2013)는 두 원칙을 모두 지키면서 모든 사회를 줄 세우는 방법은 없다는 것을 보여 주었다. 표 6-5가 그 작은 예다. Roemer는 그래도 실제로는 충돌이 깊지 않다고 본다. 두 원칙은 사용할 수 있는 정보가 다를 때 적용하는 것이기 때문이다. 노력에 대한 정보를 믿을 수 있으면 분위 구간 보상 원칙, 즉 사후 접근이 알맞다. 노력에 대한 정보가 없거나, 빠진 환경 변수 때문에 믿기 어려우면 유형 보상 원칙, 즉 사전 접근을 사용할 수 있다. 노력 변수에는 오차와 편향이 섞이기 쉬우므로(9장 5절), 이 논리를 따르면 측정 오차를 걱정할 때는 사전 접근 쪽이 안전하다.</p>
+<p>Roemer는 Ramos and Van de gaer (2016)의 관찰도 소개한다. Roemer 방식 노력의 정도는 모든 유형에서 같은 분포를 가지므로, 모든 분위에서 유형들의 소득이 같으면 유형 평균도 같다. 사후 접근의 완전한 평등은 사전 접근의 완전한 평등을 함께 가져오지만, 거꾸로는 성립하지 않는다.</p>
+</section>
+</section>
+<section id="id19">
+<h2>7. 원 연구와 비교<a class="headerlink" href="#id19" title="Link to this heading">#</a></h2>
+<p>표 6-6은 시뮬레이션 데이터의 결과를 원 연구의 결과와 함께 놓은 것이다.</p>
+<p><strong>표 6-6. 원 연구와 시뮬레이션 데이터의 기회 불평등(MLD)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>항목</p></th>
+<th class="head text-right"><p>북부 원 연구</p></th>
+<th class="head text-right"><p>북부 시뮬레이션 데이터</p></th>
+<th class="head text-right"><p>중남부 원 연구</p></th>
+<th class="head text-right"><p>중남부 시뮬레이션 데이터</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>전체</p></td>
+<td class="text-right"><p>0.0684</p></td>
+<td class="text-right"><p>0.0677</p></td>
+<td class="text-right"><p>0.0875</p></td>
+<td class="text-right"><p>0.0866</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>사전 기회 불평등</p></td>
+<td class="text-right"><p>0.0043</p></td>
+<td class="text-right"><p>0.0046</p></td>
+<td class="text-right"><p>0.0074</p></td>
+<td class="text-right"><p>0.0079</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>사전 노력 불평등</p></td>
+<td class="text-right"><p>0.0641</p></td>
+<td class="text-right"><p>0.0631</p></td>
+<td class="text-right"><p>0.0801</p></td>
+<td class="text-right"><p>0.0787</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>사전 기회 불평등 비율</p></td>
+<td class="text-right"><p>6.3%</p></td>
+<td class="text-right"><p>6.8%</p></td>
+<td class="text-right"><p>8.5%</p></td>
+<td class="text-right"><p>9.1%</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>칸 평균 분포</p></td>
+<td class="text-right"><p>0.0649</p></td>
+<td class="text-right"><p>0.0668</p></td>
+<td class="text-right"><p>0.0817</p></td>
+<td class="text-right"><p>0.0852</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>사후 기회 불평등</p></td>
+<td class="text-right"><p>0.0039</p></td>
+<td class="text-right"><p>0.0042</p></td>
+<td class="text-right"><p>0.0079</p></td>
+<td class="text-right"><p>0.0094</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>사후 노력 불평등</p></td>
+<td class="text-right"><p>0.0610</p></td>
+<td class="text-right"><p>0.0626</p></td>
+<td class="text-right"><p>0.0738</p></td>
+<td class="text-right"><p>0.0758</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>사후 기회 불평등 비율</p></td>
+<td class="text-right"><p>6.0%</p></td>
+<td class="text-right"><p>6.3%</p></td>
+<td class="text-right"><p>9.7%</p></td>
+<td class="text-right"><p>11.1%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 원 연구의 기회 불평등 비율은 원 연구의 값으로 우리가 계산했다.<br />
+자료: 원 연구는 Checchi and Peragine (2005)의 표 5와 표 6. 실습은 시뮬레이션 데이터(6장 실습 코드 8절).</p>
+<p>시뮬레이션 데이터는 원 연구의 크기와 방향을 모두 따른다. 기회 불평등은 중남부가 북부의 두 배 가까이 되고, 노력 불평등은 두 권역이 비슷하다. 사전 비율은 전체 MLD로, 사후 비율은 칸 평균 분포의 MLD로 나눈 값이라 분모가 다르다. 사전 접근의 값이 가까운 것은 사전 기회 불평등이 사람 수와 평균만으로 정해지고, 그것을 원 연구에 맞춰 만들었기 때문이다. 그러니 이 표는 원 연구가 옳다는 증거가 아니고, 실습이 보여 주는 것은 계산의 순서다.</p>
+<p>원 연구는 회귀분석도 사용했다. 로그 소득을 부모 학력으로 회귀하면 부모 학력의 계수가 중남부에서 북부의 두 배쯤 되었고, 본인의 학력을 함께 넣으면 그 차이가 세~네 배로 커졌다. 북부에서는 부모의 배경이 주로 자녀의 학력을 거쳐 소득에 영향을 주지만, 중남부에서는 학력과 따로 영향을 준다는 뜻이다. 원 연구는 그 까닭으로 가족의 연줄이나 학교 친구들의 영향을 들었다. 직접 효과와 간접 효과를 나누는 분석은 다음 장에서 다룬다.</p>
+<p>이주한 사람(북부의 16.9%)을 빼자 북부의 사후 기회 불평등은 0.0039에서 0.0029로 줄었다. 부모를 따라 이주한 사람은 기회 불평등에, 스스로 이주한 사람은 노력 불평등에 들어갈 텐데, 데이터로는 둘을 구별할 수 없다고 원 연구는 적었다.</p>
+<p>학술지판(2010)은 성별을 환경에 넣었고, 그러자 기회 불평등이 이탈리아 소득 불평등의 약 20%가 되었다(Roemer and Trannoy (2016)의 요약). Roemer는 이 값이 훨씬 잘게 유형을 나눈 스웨덴 연구(Björklund et al. 2012)의 16%보다 높다는 점이 눈에 띈다고 말한다. 우리는 학술지판을 직접 확인하지 못했다.</p>
+</section>
+<section id="id20">
+<h2>8. 유형을 덜 나누면<a class="headerlink" href="#id20" title="Link to this heading">#</a></h2>
+<p>만약 권역을 모르고 부모 학력만으로 유형을 나눴다면 어떻게 될까? 표 6-7은 두 권역을 합친 나라 전체에서, 유형을 나누는 방법에 따라 사전 기회 불평등이 어떻게 달라지는지 계산한 것이다.</p>
+<p><strong>표 6-7. 유형을 나누는 방법과 사전 기회 불평등(나라 전체)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>유형을 나눈 환경</p></th>
+<th class="head text-right"><p>유형 수</p></th>
+<th class="head text-right"><p>기회 불평등(MLD)</p></th>
+<th class="head text-right"><p>기회 불평등 비율</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>부모 학력 × 권역</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>0.0084</p></td>
+<td class="text-right"><p>10.5%</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>부모 학력만</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>0.0068</p></td>
+<td class="text-right"><p>8.5%</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>권역만</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>0.0020</p></td>
+<td class="text-right"><p>2.6%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 나라 전체의 MLD는 0.0798이다.<br />
+자료: 시뮬레이션 데이터(6장 실습 코드 9절).</p>
+<p>권역을 빼면 기회 불평등 비율이 10.5%에서 8.5%로 줄어든다. 권역이 만든 소득 차이가 유형 안으로 들어가 노력의 몫으로 잘못 분류되기 때문이다. 하한의 문제가 이 데이터에서는 2%포인트로 나타난다. 그러니 나머지 몫에는 노력만이 아니라 관찰하지 못한 환경과 운도 들어 있다. 이 시뮬레이션 데이터에서도 유형 안 분산의 약 19%를 만든 운을 사전 접근은 모두 노력 불평등으로 집계한다. 기회 불평등 비율은 “적어도 이만큼”이라는 하한으로 해석해야 한다.</p>
+<p>원 연구도 타고난 능력, 운 같은 모든 것을 본인의 책임 쪽에 넣은 아주 보수적인 측정이라고 적고, 그래도 남는 기회 불평등만큼은 가족 배경에 따라 보상하는 정책이 필요하다고 해석했다.</p>
+</section>
+<section id="id21">
+<h2>9. 다른 분야에서<a class="headerlink" href="#id21" title="Link to this heading">#</a></h2>
+<p>원 연구는 학생의 학업 성취에도 같은 방법을 적용했다. 2000년 PISA에서 이탈리아 15세 학생 4,769명의 읽기 점수(성별과 나이의 효과를 제거한 값)를 결과로 삼은 결과는 근로소득과 같은 방향이었다. 기회 불평등은 중남부가 북부의 두 배쯤이었고, 몫은 중남부 7.2%, 북부 5.3%였으며, 점수가 낮은 학생들에게 몰려 있었다.</p>
+<p>학생 데이터에서는 칸이 작았다. 학생 수가 근로자의 4분의 1 남짓이어서 분위를 10개로 줄이고 학교를 다니지 않은 부모를 초등 학력 부모와 합쳤는데도, 부모 학력 순서가 역전된 칸이 세 군데 나왔다. 점수의 순위를 노력으로 보는 가정도 더 의심스럽다. 원 연구 스스로, 점수가 높은 학생은 타고난 재능이 있거나, 좋은 선생님을 만났거나, 부모가 교사여서일 수 있다고 적었다. 15세 학생은 아직 책임질 나이에 이르기 전일 수도 있다(3장 10절). 또 PISA 점수는 0과 비율에 뜻이 없어 MLD보다 분산이 알맞으므로, 뒤에서 PISA를 분석할 때는 분산을 사용한다(5장 8절, 11장).</p>
+<p>분야마다 막히는 곳은 대개 칸의 크기다. 유형 10개에 분위 20개면 칸이 200개다. 이탈리아 근로자 18,024명은 칸마다 평균 90명이었지만, 학생 4,769명은 분위를 10개로 줄여도 칸이 작았다. 자가 평가 건강처럼 결과가 몇 단계뿐이면 분위 구간을 만들기 어렵고, 특수교육처럼 장애의 종류마다 학생 수가 적은 분야라면 사후 접근은 거의 사용할 수 없으며 사전 접근도 유형을 거칠게 나눠야 한다. 다문화 연구에서 부모의 출신국이나 이민 세대를 더하면 유형 수가 곱으로 늘어 칸이 빨리 작아진다(13장). 다음 장은 환경이 많을 때 칸이 작아지는 문제를 회귀분석으로 피한 Bourguignon et al. (2007)의 브라질 연구를 따라간다.</p>
+</section>
+<section id="id22">
+<h2>직접 해 보기<a class="headerlink" href="#id22" title="Link to this heading">#</a></h2>
+<p>이 장의 실습 코드는 주피터 노트북 파일 <a class="reference download internal" download="" href="../_downloads/5be2509b7b7f48c4e0e24e20c764a23e/python-notebook.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">python-notebook.ipynb</span></code></a>다. 설명 글과 파이썬 코드가 번갈아 들어 있어서, 위에서부터 차례로 실행하며 따라 할 수 있다. Checchi and Peragine (2010)의 구조를 본뜬 가상의 이탈리아 근로자 18,024명으로 다음을 차례로 해 본다.</p>
+<ol class="arabic simple">
+<li><p>유형마다 사람 수와 평균을 원 연구에 맞춘 시뮬레이션 데이터를 만들고 살펴본다.</p></li>
+<li><p>MLD 함수를 만들고, 권역마다 전체 불평등을 계산한다.</p></li>
+<li><p>유형 평균 분포로 사전 기회 불평등을 구하고, 유형 평균을 같게 만든 분포로 같은 답이 나오는지 확인한다.</p></li>
+<li><p>유형마다 소득을 20개 분위로 나누고, 분위가 진짜 노력을 얼마나 잘 잡는지 확인한다.</p></li>
+<li><p>칸 평균 분포와 분위 평균 분포로 사후 기회 불평등을 구하고, 분위 구간마다 그린다.</p></li>
+<li><p>원 연구의 두 사회 예로 두 접근이 다른 답을 내는 것을 계산한다.</p></li>
+<li><p>결과를 원 연구와 비교하고, 권역을 빼면 기회 불평등 비율이 어떻게 변하는지 확인한다.</p></li>
+</ol>
+<p>시뮬레이션 데이터의 숫자를 바꿔 다시 실행해 보자. 예를 들어 두 권역의 퍼짐 <span class="math notranslate nohighlight">\(s_t\)</span>를 모두 같게 하면 그림 6-4의 모양이 어떻게 변하는지 확인할 수 있다. 숫자를 바꿔 가며 확인하는 문제는 실습 코드 10절에 있다.</p>
+</section>
+<section id="id23">
+<h2>참고문헌<a class="headerlink" href="#id23" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Björklund, A., M. Jäntti, and J. E. Roemer (2012). “Equality of Opportunity and the Distribution of Long-Run Income in Sweden.” <em>Social Choice and Welfare</em> 39(2~3), 675~696.</p></li>
+<li><p>Checchi, D., and V. Peragine (2005). “Regional Disparities and Inequality of Opportunity: The Case of Italy.” IZA Discussion Paper No. 1874. Institute for the Study of Labor.</p></li>
+<li><p>Checchi, D., and V. Peragine (2010). “Inequality of Opportunity in Italy.” <em>Journal of Economic Inequality</em> 8(4), 429~450.</p></li>
+<li><p>Fleurbaey, M., and V. Peragine (2013). “Ex Ante versus Ex Post Equality of Opportunity.” <em>Economica</em> 80(317), 118~130.</p></li>
+<li><p>Foster, J. E., and A. A. Shneyerov (2000). “Path Independent Inequality Measures.” <em>Journal of Economic Theory</em> 91(2), 199~222.</p></li>
+<li><p>Lefranc, A., N. Pistolesi, and A. Trannoy (2009). “Equality of Opportunity and Luck: Definitions and Testable Conditions, with an Application to Income in France.” <em>Journal of Public Economics</em> 93(11~12), 1189~1207.</p></li>
+<li><p>Ramos, X., and D. Van de gaer (2016). “Approaches to Inequality of Opportunity: Principles, Measures and Evidence.” <em>Journal of Economic Surveys</em> 30(5), 855~883.</p></li>
+<li><p>Roemer, J. E. (1998). <em>Equality of Opportunity</em>. Harvard University Press.</p></li>
+<li><p>Roemer, J. E., and A. Trannoy (2016). “Equality of Opportunity: Theory and Measurement.” <em>Journal of Economic Literature</em> 54(4), 1288~1332.</p></li>
+<li><p>Van de gaer, D. (1993). “Equality of Opportunity and Investment in Human Capital.” PhD dissertation, Leuven University.</p></li>
+</ul>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./06-types"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../05-indices/python-notebook.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">실습 — 불평등을 측정하는 지수</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="python-notebook.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">실습 — 유형으로 나누고, 분위로 나누고</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 같은 부모 학력, 다른 소득</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 원 연구와 시뮬레이션 데이터</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">원 연구의 데이터</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">시뮬레이션 데이터</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">3. 사전 접근 — 유형 평균의 불평등</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">유형 평균으로 바꾸기</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">두 길로 확인하기</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">4. 노력을 어떻게 측정하나 — 유형 안의 분위</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">스무 개의 분위 구간</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">분위는 노력을 얼마나 잘 잡나</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">분위마다의 평균 소득</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">5. 사후 접근 — 같은 분위 안의 불평등</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">세 단계</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">어느 분위에서 큰가</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">6. 두 접근이 다른 답을 낼 때</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">두 사회</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">두 보상 원칙</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">7. 원 연구와 비교</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">8. 유형을 덜 나누면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">9. 다른 분야에서</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">직접 해 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">참고문헌</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선</p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

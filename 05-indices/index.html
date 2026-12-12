@@ -1,0 +1,1173 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="5장 불평등을 측정하는 지수" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book7/05-indices/index.html" />
+<meta property="og:site_name" content="기회 불평등의 측정" />
+<meta property="og:description" content="덴마크와 헝가리, 1990년과 2010년, 소득과 건강의 기회 불평등을 함께 놓고 비교하려면 그림보다 숫자 하나가 편하다. 앞에서는 로그 소득의 분산을 성분으로 나눠 불공정한 몫을 숫자 하나로 구해 보았다(2장 4절). 다음 장부터는 실제 연구를 따라 기회 불평등을 “전체 불평등 ..." />
+<meta name="description" content="덴마크와 헝가리, 1990년과 2010년, 소득과 건강의 기회 불평등을 함께 놓고 비교하려면 그림보다 숫자 하나가 편하다. 앞에서는 로그 소득의 분산을 성분으로 나눠 불공정한 몫을 숫자 하나로 구해 보았다(2장 4절). 다음 장부터는 실제 연구를 따라 기회 불평등을 “전체 불평등 ..." />
+
+    <title>5장 불평등을 측정하는 지수 &#8212; 기회 불평등의 측정</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f5eb68b4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '05-indices/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="실습 — 불평등을 측정하는 지수" href="python-notebook.html" />
+    <link rel="prev" title="실습 — 예산이 주어지면 누구에게 줘야 하나" href="../04-policy/python-notebook.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00-preface/index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="기회 불평등의 측정"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="기회 불평등의 측정"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">1부 기본 개념</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01-fairness/index.html">1장 어떤 불평등이 불공정한가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01-fairness/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02-simulation/index.html">2장 같은 사회, 다른 판단</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02-simulation/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03-effort/index.html">3장 같은 출발선의 사람끼리 비교하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03-effort/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04-policy/index.html">4장 기회를 평등하게 하는 정책</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04-policy/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">2부 측정 도구</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">5장 불평등을 측정하는 지수</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06-types/index.html">6장 유형으로 나눠 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06-types/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07-regression/index.html">7장 회귀분석으로 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07-regression/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08-dominance/index.html">8장 분포를 통째로 비교하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08-dominance/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09-pitfalls/index.html">9장 측정의 함정</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09-pitfalls/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">3부 여러 분야에 적용</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10-income/index.html">10장 소득: 나라마다 얼마나 다른가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10-income/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../11-education/index.html">11장 교육: 시험 점수의 출발선</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../11-education/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../12-health/index.html">12장 건강: 타고난 것과 사는 방식</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../12-health/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../13-ethnicity/index.html">13장 인종·민족·이민: 출신이 만드는 기회의 차이</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../13-ethnicity/python-notebook.html">실습 — 출신이 만드는 기회의 차이</a></li>
+
+
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">4부 측정의 쓰임과 한계</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../14-development/index.html">14장 기회의 평등으로 경제 발전을 새롭게 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../14-development/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../15-conclusion/index.html">15장 맺음: 기회 불평등을 측정한다는 것</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../15-conclusion/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">덧붙이며</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../16-roemer/index.html">덧붙이며: John Roemer — 기회의 평등을 계산한 사람</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../16-roemer/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book7" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/05-indices/index.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>5장 불평등을 측정하는 지수</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 열 명의 마을</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 일곱 개의 지수</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">지수의 식과 값</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">로렌츠 곡선과 지니 계수</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">3. 지수가 지켜야 할 성질</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">네 가지 실험</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">절대 지수와 상대 지수</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">4. 어디에서 나누느냐에 따라</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">5. 지수끼리 엇갈릴 때</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">6. 유형 사이와 유형 안으로 나누기</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">세 유형의 가상 사회</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">일반화 엔트로피 계열의 분해</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">지니 계수는 깔끔하게 나뉘지 않는다</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">7. 두 길이 같은 답을 내는 지수</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">8. 어떤 지수를 선택할까</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">기회 불평등 연구가 사용한 지수</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">건강은 왜 분산으로 측정하나</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">분야마다</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">직접 해 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">참고문헌</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>5장 불평등을 측정하는 지수<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>덴마크와 헝가리, 1990년과 2010년, 소득과 건강의 기회 불평등을 함께 놓고 비교하려면 그림보다 숫자 하나가 편하다. 앞에서는 로그 소득의 분산을 성분으로 나눠 불공정한 몫을 숫자 하나로 구해 보았다(2장 4절). 다음 장부터는 실제 연구를 따라 기회 불평등을 “전체 불평등 가운데 환경 때문에 생긴 몫”으로 나타낸다. 그런데 불평등을 숫자로 나타내는 방법은 분산 하나가 아니다.</p>
+<p>이 장은 그 도구인 불평등 지수(inequality index)를 다룬다. 지수마다 분포의 어느 부분에 민감한지가 다르므로, 같은 데이터로도 어떤 지수를 사용하느냐에 따라 기회 불평등의 몫이 달라진다. 길잡이는 기회 불평등 연구가 사용한 지수들을 정리한 Roemer and Trannoy (2016)의 6.3.3절이다.</p>
+<section id="id2">
+<h2>1. 열 명의 마을<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>열 명이 사는 마을이 있다. 한 달 소득(백만 원)은 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[5,\ 6,\ 7,\ 8,\ 9,\ 10,\ 11,\ 13,\ 15,\ 16\]</div>
+<p>평균은 10이다. 이 마을은 얼마나 불평등한가?</p>
+<p>가장 많이 버는 사람과 가장 적게 버는 사람을 비교하면 3.2배다. 그러나 이 답은 가운데 여덟 사람의 소득이 어떻든 그대로다.</p>
+<p>모든 사람을 고려하는 방법도 평균에서 떨어진 거리, 두 사람씩 짝지은 차이, 평균의 몇 배인지 등 여럿이다. 같은 마을인데 지니 계수(Gini coefficient)는 0.202, 평균로그편차는 0.066, 분산은 12.6이다. 자가 다르면 자마다 무엇을 크게 반영하는지도 다르다.</p>
+</section>
+<section id="id3">
+<h2>2. 일곱 개의 지수<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h3>지수의 식과 값<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>표 5-1은 이 책에서 사용하는 일곱 가지 지수와 열 명의 마을에서 계산한 값이다. <span class="math notranslate nohighlight">\(y_i\)</span>는 <span class="math notranslate nohighlight">\(i\)</span>번째 사람의 소득, <span class="math notranslate nohighlight">\(\mu\)</span>는 평균, <span class="math notranslate nohighlight">\(n\)</span>은 사람 수다. 식을 모두 따라갈 필요는 없고, “뜻” 열만 보아도 충분하다.</p>
+<p><strong>표 5-1. 일곱 가지 불평등 지수와 열 명의 마을에서의 값</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>지수</p></th>
+<th class="head text-left"><p>식</p></th>
+<th class="head text-left"><p>뜻</p></th>
+<th class="head text-right"><p>값</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>분산</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\frac{1}{n}\sum_i (y_i - \mu)^2\)</span></p></td>
+<td class="text-left"><p>평균에서 떨어진 거리의 제곱을 평균한 것</p></td>
+<td class="text-right"><p>12.6</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>변동계수(CV)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\sqrt{\text{분산}}\,/\,\mu\)</span></p></td>
+<td class="text-left"><p>표준편차를 평균으로 나눈 것</p></td>
+<td class="text-right"><p>0.355</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>로그 분산</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\frac{1}{n}\sum_i (\ln y_i - \overline{\ln y})^2\)</span></p></td>
+<td class="text-left"><p>로그 소득의 분산</p></td>
+<td class="text-right"><p>0.135</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>지니 계수</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\frac{1}{2n^2\mu}\sum_i\sum_j \lvert y_i - y_j\rvert\)</span></p></td>
+<td class="text-left"><p>두 사람 사이 소득 차이의 평균을 평균 소득의 두 배로 나눈 것</p></td>
+<td class="text-right"><p>0.202</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>평균로그편차(MLD)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\frac{1}{n}\sum_i \ln(\mu / y_i)\)</span></p></td>
+<td class="text-left"><p>평균이 각자 소득의 몇 배인지를 로그로 바꿔 평균한 것</p></td>
+<td class="text-right"><p>0.066</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>타일 지수</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\frac{1}{n}\sum_i \frac{y_i}{\mu}\ln\frac{y_i}{\mu}\)</span></p></td>
+<td class="text-left"><p>소득이 많은 사람에게 더 큰 무게를 준다</p></td>
+<td class="text-right"><p>0.063</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>GE(2)</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\frac{1}{2}\,\text{CV}^2\)</span></p></td>
+<td class="text-left"><p>변동계수 제곱의 절반</p></td>
+<td class="text-right"><p>0.063</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 소득의 단위는 백만 원이다. 분산만 단위가 있고(백만 원의 제곱) 나머지는 단위가 없다.<br />
+자료: 가상의 예(5장 실습 코드 1절).</p>
+<p>값의 크기가 지수마다 크게 다르므로, 같은 지수로 두 분포를 비교할 때만 크기가 의미를 가진다.</p>
+<p><strong>분산과 변동계수.</strong> 분산은 단위가 소득의 제곱이라 크기를 바로 해석하기 어렵다. 변동계수(coefficient of variation, CV)는 표준편차(<span class="math notranslate nohighlight">\(\sqrt{12.6} = 3.55\)</span>)를 평균으로 나눠 단위를 없앤 것이다.</p>
+<p><strong>로그 분산.</strong> 로그 소득의 분산이다. 회귀의 <span class="math notranslate nohighlight">\(R^2\)</span>은 로그 소득의 분산 가운데 설명된 몫이므로(2장 8절), 로그 분산은 회귀로 기회 불평등을 측정하는 방법과 바로 이어진다(7장).</p>
+<p><strong>지니 계수.</strong> 마을에서 두 사람을 아무나 골라 소득 차이를 구하고, 모든 짝에 대해 평균하면 4.04다. 이 값을 평균 소득의 두 배(20)로 나누면 지니 계수 0.202다. 모두의 소득이 같으면 0, 한 사람이 모든 소득을 가지면 1에 가깝다.</p>
+<p><strong>일반화 엔트로피 계열.</strong> 평균로그편차(mean log deviation, MLD), 타일 지수(Theil index), GE(2)는 일반화 엔트로피(generalized entropy, GE) 계열이라는 한 가족이고, 다음 식 하나로 쓸 수 있다.</p>
+<div class="math notranslate nohighlight">
+\[\text{GE}(\alpha) = \frac{1}{\alpha(\alpha-1)}\cdot\frac{1}{n}\sum_i\left[\left(\frac{y_i}{\mu}\right)^{\alpha} - 1\right]\]</div>
+<p><span class="math notranslate nohighlight">\(\alpha\)</span>는 지수의 성격을 정하는 파라미터다. <span class="math notranslate nohighlight">\(\alpha = 2\)</span>이면 GE(2)가 되고, <span class="math notranslate nohighlight">\(\alpha\)</span>를 0이나 1에 가깝게 하면 이 식의 값이 MLD와 타일 지수에 가까워진다. <span class="math notranslate nohighlight">\(\alpha\)</span>가 작을수록 소득이 적은 쪽의 변화에 민감하다.</p>
+</section>
+<section id="id5">
+<h3>로렌츠 곡선과 지니 계수<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>지니 계수는 로렌츠 곡선(Lorenz curve)으로 그릴 수 있다. 소득이 적은 사람부터 줄을 세우고, 아래쪽 <span class="math notranslate nohighlight">\(p\)</span> 비율의 사람들이 전체 소득의 몇 퍼센트를 버는지 점을 찍는다. 열 명의 마을에서 아래쪽 다섯 사람(50%)은 5 + 6 + 7 + 8 + 9 = 35, 즉 35%를 번다.</p>
+<p><strong>그림 5-1. 열 명의 마을의 로렌츠 곡선</strong></p>
+<a class="reference internal image-reference" href="../_images/lorenz-village.png"><img alt="../_images/lorenz-village.png" src="../_images/lorenz-village.png" style="width: 484px;" />
+</a>
+<p>자료: 가상의 예(5장 실습 코드 2절).</p>
+<p>그림 5-1에서 보듯이 로렌츠 곡선은 대각선 아래에 처져 있다. 모두가 같은 소득을 벌면 곡선은 대각선과 겹치고, 불평등할수록 대각선에서 멀리 처진다. 지니 계수는 대각선과 로렌츠 곡선 사이 넓이의 두 배다. 열 명의 마을에서 이 넓이는 0.101이고, 두 배인 0.202는 짝을 지어 구한 값과 같다. 로렌츠 곡선에 평균 소득을 곱한 일반화 로렌츠 곡선은 뒤에서 다시 나온다(8장).</p>
+</section>
+</section>
+<section id="id6">
+<h2>3. 지수가 지켜야 할 성질<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<section id="id7">
+<h3>네 가지 실험<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>열 명의 마을을 네 가지로 바꿔 가며 지수가 어떻게 움직이는지 보자(표 5-2). 모두의 소득을 두 배로 하고, 모두에게 10을 더하고, 가장 부유한 사람(16)이 가장 가난한 사람(5)에게 1을 주고, 똑같은 마을을 하나 더 만들어 스무 명으로 합친다.</p>
+<p><strong>표 5-2. 마을을 바꿨을 때의 지수</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>지수</p></th>
+<th class="head text-right"><p>처음</p></th>
+<th class="head text-right"><p>모두 두 배</p></th>
+<th class="head text-right"><p>모두 +10</p></th>
+<th class="head text-right"><p>부자에서 빈자로 1</p></th>
+<th class="head text-right"><p>마을 복사</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>분산</p></td>
+<td class="text-right"><p>12.6000</p></td>
+<td class="text-right"><p>50.4000</p></td>
+<td class="text-right"><p>12.6000</p></td>
+<td class="text-right"><p>10.6000</p></td>
+<td class="text-right"><p>12.6000</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>변동계수</p></td>
+<td class="text-right"><p>0.3550</p></td>
+<td class="text-right"><p>0.3550</p></td>
+<td class="text-right"><p>0.1775</p></td>
+<td class="text-right"><p>0.3256</p></td>
+<td class="text-right"><p>0.3550</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>로그 분산</p></td>
+<td class="text-right"><p>0.1350</p></td>
+<td class="text-right"><p>0.1350</p></td>
+<td class="text-right"><p>0.0311</p></td>
+<td class="text-right"><p>0.1088</p></td>
+<td class="text-right"><p>0.1350</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>지니 계수</p></td>
+<td class="text-right"><p>0.2020</p></td>
+<td class="text-right"><p>0.2020</p></td>
+<td class="text-right"><p>0.1010</p></td>
+<td class="text-right"><p>0.1840</p></td>
+<td class="text-right"><p>0.2020</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>MLD</p></td>
+<td class="text-right"><p>0.0656</p></td>
+<td class="text-right"><p>0.0656</p></td>
+<td class="text-right"><p>0.0156</p></td>
+<td class="text-right"><p>0.0538</p></td>
+<td class="text-right"><p>0.0656</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>타일 지수</p></td>
+<td class="text-right"><p>0.0630</p></td>
+<td class="text-right"><p>0.0630</p></td>
+<td class="text-right"><p>0.0156</p></td>
+<td class="text-right"><p>0.0526</p></td>
+<td class="text-right"><p>0.0630</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>GE(2)</p></td>
+<td class="text-right"><p>0.0630</p></td>
+<td class="text-right"><p>0.0630</p></td>
+<td class="text-right"><p>0.0158</p></td>
+<td class="text-right"><p>0.0530</p></td>
+<td class="text-right"><p>0.0630</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>자료: 가상의 예(5장 실습 코드 3절).</p>
+<p><strong>크기 불변.</strong> 모두의 소득을 두 배로 하면 분산만 네 배가 되고 나머지 여섯 지수는 그대로다. 모두가 똑같이 두 배 부자가 되었다면 불평등은 그대로라고 흔히 본다. 이 성질을 크기 불변(scale invariance)이라고 한다.</p>
+<p><strong>이전 원리.</strong> 부자가 가난한 사람에게 1을 주면 일곱 지수가 모두 줄어든다. 순위가 뒤바뀌지 않는 만큼 부자에게서 가난한 사람에게 소득을 옮기면 불평등이 줄어야 한다는 성질을 피구-돌턴 이전 원리(Pigou-Dalton transfer principle)라고 한다.</p>
+<p><strong>인구 불변.</strong> 마을을 똑같이 복사해도 일곱 지수가 모두 그대로다. 사람 수가 다른 나라를 비교하려면 이 성질, 인구 불변(population invariance)이 필요하다.</p>
+<p><strong>같은 금액 더하기.</strong> 모두에게 10을 더하면 분산은 그대로이고, 나머지 여섯 지수는 모두 줄어든다. 같은 금액은 가난한 사람에게 상대적으로 더 큰 몫이다. 5를 벌던 사람의 소득은 세 배가, 16을 벌던 사람의 소득은 1.6배가 된다. 이것을 불평등이 줄었다고 볼지 그대로라고 볼지는 성질이라기보다 선택의 문제다.</p>
+</section>
+<section id="id8">
+<h3>절대 지수와 상대 지수<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>모두 두 배로 해도 그대로인 지수를 상대 지수(relative index), 모두에게 같은 금액을 더해도 그대로인 지수를 절대 지수(absolute index)라고 한다. 분산은 절대 지수이고 나머지 여섯 지수는 상대 지수다. 이 책은 소득의 기회 불평등을 모두 상대 지수로 측정한다. 화폐 단위나 소득 수준이 다른 나라를 비교할 때 그 차이를 제거할 수 있기 때문이다(3장 6절).</p>
+</section>
+</section>
+<section id="id9">
+<h2>4. 어디에서 나누느냐에 따라<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<p>같은 금액을 옮겼을 때 지수가 얼마나 줄어드는지는 지수마다 다르다. 열 명의 마을에서 0.5를 세 곳에서 옮겨 보자. 세 경우 모두 옮기는 두 사람은 이웃한 순위이고 소득 차이는 1이다.</p>
+<ul class="simple">
+<li><p>아래: 두 번째로 가난한 사람(6)이 가장 가난한 사람(5)에게</p></li>
+<li><p>가운데: 여섯 번째 사람(10)이 다섯 번째 사람(9)에게</p></li>
+<li><p>위: 가장 부유한 사람(16)이 두 번째로 부유한 사람(15)에게</p></li>
+</ul>
+<p><strong>표 5-3. 0.5를 옮긴 곳에 따른 지수의 감소율(%)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>지수</p></th>
+<th class="head text-right"><p>아래(6→5)</p></th>
+<th class="head text-right"><p>가운데(10→9)</p></th>
+<th class="head text-right"><p>위(16→15)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>지니 계수</p></td>
+<td class="text-right"><p>0.50</p></td>
+<td class="text-right"><p>0.50</p></td>
+<td class="text-right"><p>0.50</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>MLD</p></td>
+<td class="text-right"><p>1.27</p></td>
+<td class="text-right"><p>0.42</p></td>
+<td class="text-right"><p>0.16</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>타일 지수</p></td>
+<td class="text-right"><p>0.72</p></td>
+<td class="text-right"><p>0.42</p></td>
+<td class="text-right"><p>0.26</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>GE(2)</p></td>
+<td class="text-right"><p>0.40</p></td>
+<td class="text-right"><p>0.40</p></td>
+<td class="text-right"><p>0.40</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>로그 분산</p></td>
+<td class="text-right"><p>1.89</p></td>
+<td class="text-right"><p>0.41</p></td>
+<td class="text-right"><p>0.08</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>자료: 가상의 예(5장 실습 코드 4절).</p>
+<p>표 5-3에서 보듯이 MLD는 아래에서 옮기면 1.27% 줄고 위에서는 0.16%만 줄어든다. MLD와 로그 분산은 가난한 쪽의 변화에 민감하고, 타일 지수도 아래쪽에 더 민감하지만 MLD만큼은 아니다.</p>
+<p>GE(2)는 어디에서 옮기든 0.40%로 같다. 분산을 평균 제곱의 두 배로 나눈 것이라 두 사람이 가난한지 부유한지는 보지 않는다. 일반화 엔트로피 계열에서는 <span class="math notranslate nohighlight">\(\alpha\)</span>가 2보다 작으면 아래쪽에, 2보다 크면 위쪽에 민감하다.</p>
+<p>지니 계수도 세 곳에서 0.50%로 같지만, 까닭은 다르다. 지니 계수는 소득의 크기가 아니라 순위의 거리에 반응한다. 현실의 소득 분포는 가운데에 사람이 몰려 있어서 같은 소득 차이라도 순위가 멀리 떨어지므로, 지니 계수는 대개 분포의 가운데에서 일어나는 변화에 민감하다.</p>
+<p>어느 지수를 선택하느냐는 사회의 어느 쪽 불평등을 더 걱정하느냐에 대한 판단이다. Roemer and Trannoy (2016)는 지수마다 특정한 정도의 불평등 회피(inequality aversion)가 들어 있고, 그것이 정책을 정하는 사람의 재분배에 대한 선호와 다를 수 있다고 지적한다.</p>
+</section>
+<section id="id10">
+<h2>5. 지수끼리 엇갈릴 때<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<p>평균이 10으로 같은 두 마을 A와 B를 비교해 보자.</p>
+<ul class="simple">
+<li><p>마을 A: 1, 8, 9, 9, 10, 10, 11, 11, 12, 19. 한 사람이 아주 가난하고 나머지는 고르다.</p></li>
+<li><p>마을 B: 6, 7, 7, 8, 8, 9, 9, 10, 11, 25. 가난한 사람은 없지만 한 사람이 아주 부유하다.</p></li>
+</ul>
+<p>어느 마을이 더 불평등한가? 표 5-4에서 보듯이 지수들의 답이 엇갈린다. 가난한 쪽에 민감한 MLD와 로그 분산은 A를 더 불평등하다고 하고, MLD로는 A가 B의 두 배다. 부유한 쪽까지 똑같이 보는 GE(2)와 변동계수, 그리고 지니 계수는 B 쪽이다. 타일 지수는 두 마을이 거의 같다.</p>
+<p><strong>표 5-4. 두 마을의 불평등</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>지수</p></th>
+<th class="head text-right"><p>마을 A</p></th>
+<th class="head text-right"><p>마을 B</p></th>
+<th class="head text-left"><p>더 불평등한 쪽</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>지니 계수</p></td>
+<td class="text-right"><p>0.2060</p></td>
+<td class="text-right"><p>0.2180</p></td>
+<td class="text-left"><p>B</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>MLD</p></td>
+<td class="text-right"><p>0.1722</p></td>
+<td class="text-right"><p>0.0870</p></td>
+<td class="text-left"><p>A</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>타일 지수</p></td>
+<td class="text-right"><p>0.1050</p></td>
+<td class="text-right"><p>0.1043</p></td>
+<td class="text-left"><p>A</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>GE(2)</p></td>
+<td class="text-right"><p>0.0870</p></td>
+<td class="text-right"><p>0.1350</p></td>
+<td class="text-left"><p>B</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>변동계수</p></td>
+<td class="text-right"><p>0.4171</p></td>
+<td class="text-right"><p>0.5196</p></td>
+<td class="text-left"><p>B</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>로그 분산</p></td>
+<td class="text-right"><p>0.5541</p></td>
+<td class="text-right"><p>0.1410</p></td>
+<td class="text-left"><p>A</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>자료: 가상의 예(5장 실습 코드 5절).</p>
+<p>그림 5-2에서 보듯이 두 마을의 로렌츠 곡선은 교차한다. 아래쪽(인구 비율 0.45쯤 아래)에서는 가장 가난한 한 사람이 소득의 1%만 버는 A의 곡선이 더 낮고, 위쪽에서는 가장 부유한 한 사람이 소득의 25%를 버는 B의 곡선이 더 낮다.</p>
+<p><strong>그림 5-2. 교차하는 두 로렌츠 곡선</strong></p>
+<a class="reference internal image-reference" href="../_images/lorenz-crossing.png"><img alt="../_images/lorenz-crossing.png" src="../_images/lorenz-crossing.png" style="width: 484px;" />
+</a>
+<p>자료: 가상의 예(5장 실습 코드 5절).</p>
+<p>로렌츠 곡선이 교차하지 않으면 이전 원리를 지키는 모든 상대 지수가 위에 있는 곡선의 분포를 덜 불평등하다고 한다. Atkinson (1970)이 보여 준 결과다. 곡선이 교차하면 어떤 지수를 선택하느냐가 답을 정한다. 뒤에서는 이 결과를 평균이 다른 분포로 넓혀, 지수를 선택하지 않고 분포의 순위를 매긴다(8장).</p>
+</section>
+<section id="id11">
+<h2>6. 유형 사이와 유형 안으로 나누기<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<section id="id12">
+<h3>세 유형의 가상 사회<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<p>기회 불평등을 측정하려면 전체 불평등을 환경 때문에 생긴 유형 사이의 불평등과 노력과 운 때문에 생긴 유형 안의 불평등으로 나눠야 한다(6장).</p>
+<p>이 장의 실습은 부모의 학력에 따라 세 유형으로 나뉜 3,000명의 가상 사회를 만든다. 유형마다 소득은 현실의 소득처럼 오른쪽으로 꼬리가 긴 로그정규분포(lognormal distribution), 즉 로그를 씌우면 정규분포가 되는 분포를 따른다. 표 5-5에서 보듯이 부모가 대학 이상을 나온 유형은 중학 이하 유형보다 평균 소득이 1.8배, 표준편차가 2.7배다.</p>
+<p><strong>표 5-5. 가상 사회의 세 유형</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>부모 학력</p></th>
+<th class="head text-right"><p>사람 수</p></th>
+<th class="head text-right"><p>평균 소득(만 원)</p></th>
+<th class="head text-right"><p>표준편차(만 원)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>중학 이하</p></td>
+<td class="text-right"><p>1,200</p></td>
+<td class="text-right"><p>241.8</p></td>
+<td class="text-right"><p>112.8</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>고등학교</p></td>
+<td class="text-right"><p>1,200</p></td>
+<td class="text-right"><p>315.6</p></td>
+<td class="text-right"><p>183.0</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>대학 이상</p></td>
+<td class="text-right"><p>600</p></td>
+<td class="text-right"><p>433.8</p></td>
+<td class="text-right"><p>305.4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 소득은 한 달 소득이다.<br />
+자료: 시뮬레이션 데이터(5장 실습 코드 6절).</p>
+<p>그림 5-3은 세 유형의 소득 분포를 겹쳐 그린 것이다. 부모 학력이 높은 유형일수록 오른쪽 꼬리가 길지만, 유형 사이의 평균 차이보다 같은 유형 안의 차이가 훨씬 크다.</p>
+<p><strong>그림 5-3. 세 유형의 소득 분포</strong></p>
+<a class="reference internal image-reference" href="../_images/three-types.png"><img alt="../_images/three-types.png" src="../_images/three-types.png" style="width: 700px;" />
+</a>
+<p>주: 소득 1,200만 원까지 20만 원 간격으로 그렸다. 세로축은 넓이의 합이 1이 되도록 맞춘 밀도다.<br />
+자료: 시뮬레이션 데이터(5장 실습 코드 6절).</p>
+</section>
+<section id="id13">
+<h3>일반화 엔트로피 계열의 분해<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<p>일반화 엔트로피 계열의 지수는 유형 사이와 유형 안으로 깔끔하게 나뉜다. Roemer and Trannoy (2016)가 적은 식을 이 책의 기호로 쓰면 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[\text{GE}(\alpha) = \underbrace{\sum_t f_t\left(\frac{\mu_t}{\mu}\right)^{\alpha}\text{GE}_t(\alpha)}_{\text{유형 안}} + \underbrace{\text{GE}_{\text{사이}}(\alpha)}_{\text{유형 사이}}\]</div>
+<p><span class="math notranslate nohighlight">\(f_t\)</span>는 유형 <span class="math notranslate nohighlight">\(t\)</span>의 사람 비중, <span class="math notranslate nohighlight">\(\mu_t\)</span>는 평균 소득, <span class="math notranslate nohighlight">\(\text{GE}_t(\alpha)\)</span>는 유형 안의 불평등이다. 유형 사이 불평등은 모든 사람의 소득을 그 유형의 평균으로 바꿔 유형 안의 차이를 지운 분포의 불평등이다. 유형 안 불평등의 가중치로 MLD(<span class="math notranslate nohighlight">\(\alpha = 0\)</span>)는 사람 비중 <span class="math notranslate nohighlight">\(f_t\)</span>를, 타일 지수(<span class="math notranslate nohighlight">\(\alpha = 1\)</span>)는 소득 비중 <span class="math notranslate nohighlight">\(f_t\mu_t/\mu\)</span>를 사용한다.</p>
+<p>전체 불평등 가운데 유형 사이 불평등의 몫을 기회 불평등 비율이라고 부르자(6장의 <span class="math notranslate nohighlight">\(\text{IOp}_r\)</span>). 표 5-6은 가상 사회에서 세 지수로 분해한 결과다.</p>
+<p><strong>표 5-6. 일반화 엔트로피 계열로 나눈 유형 사이와 유형 안</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p></p></th>
+<th class="head text-right"><p>MLD</p></th>
+<th class="head text-right"><p>타일 지수</p></th>
+<th class="head text-right"><p>GE(2)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>전체</p></td>
+<td class="text-right"><p>0.1683</p></td>
+<td class="text-right"><p>0.1756</p></td>
+<td class="text-right"><p>0.2191</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>유형 사이</p></td>
+<td class="text-right"><p>0.0241</p></td>
+<td class="text-right"><p>0.0247</p></td>
+<td class="text-right"><p>0.0258</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>유형 안</p></td>
+<td class="text-right"><p>0.1442</p></td>
+<td class="text-right"><p>0.1509</p></td>
+<td class="text-right"><p>0.1934</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>사이 + 안</p></td>
+<td class="text-right"><p>0.1683</p></td>
+<td class="text-right"><p>0.1756</p></td>
+<td class="text-right"><p>0.2191</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>기회 불평등 비율(사이 ÷ 전체)</p></td>
+<td class="text-right"><p>14.3%</p></td>
+<td class="text-right"><p>14.1%</p></td>
+<td class="text-right"><p>11.8%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>자료: 시뮬레이션 데이터(5장 실습 코드 6절).</p>
+<p>세 지수 모두 “사이 + 안”이 “전체”와 정확히 같다. 이런 지수를 가법 분해 가능(additively decomposable)하다고 한다. Shorrocks (1980)는 크기 불변이면서 이 성질을 가진 지수가 일반화 엔트로피 계열이라는 것을 보여 주었다.</p>
+<p>그러나 기회 불평등 비율은 MLD로 14.3%, GE(2)로 11.8%다. 유형 사이 불평등은 세 지수에서 비슷하지만, 유형 안 불평등은 GE(2)가 훨씬 크게 반영한다. 이 사회에서 유형 안의 퍼짐은 대학 이상 유형의 오른쪽 꼬리에 있는 부유한 사람들이 만들고, GE(2)는 MLD보다 부유한 쪽의 차이를 크게 반영하기 때문이다.</p>
+</section>
+<section id="id14">
+<h3>지니 계수는 깔끔하게 나뉘지 않는다<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<p>지니 계수로 같은 일을 해 보자. 유형 사이는 모든 사람의 소득을 유형 평균으로 바꾼 분포의 지니 계수이고, 유형 안은 유형마다의 지니 계수를 사람 비중과 소득 비중을 곱한 가중치로 평균한 것이다(5장 실습 코드 7절). 전체 0.3215 가운데 유형 사이가 0.1183(36.8%), 유형 안이 0.1001(31.1%)이고, 더해도 전체가 되지 않아 0.1031(32.1%)이 남는다. 이 나머지는 평균 소득이 낮은 유형의 부유한 사람이 평균 소득이 높은 유형의 가난한 사람보다 많이 버는 것처럼, 유형들의 소득 범위가 겹치기 때문에 생긴다(그림 5-3). 소득이 전혀 겹치지 않을 때만 나머지가 0이 된다.</p>
+<p>그림 5-4는 네 지수의 분해를 한 그림에 모은 것이다. 지니 계수로 측정한 유형 사이의 몫(36.8%)은 MLD로 측정한 몫(14.3%)의 2.6배다. 이 사회의 기회 불평등이 커서가 아니라 자가 달라서다. 그래서 기회 불평등의 몫을 보고할 때는 어떤 지수로 측정했는지 밝혀야 하고, 다른 연구의 숫자와 비교할 때는 지수가 같은지 먼저 확인해야 한다(10장).</p>
+<p><strong>그림 5-4. 지수마다 다른 기회 불평등 비율</strong></p>
+<a class="reference internal image-reference" href="../_images/decomposition.png"><img alt="../_images/decomposition.png" src="../_images/decomposition.png" style="width: 700px;" />
+</a>
+<p>주: 막대 안의 숫자가 유형 사이 불평등의 몫, 즉 기회 불평등 비율이다.<br />
+자료: 시뮬레이션 데이터(5장 실습 코드 6, 7절).</p>
+</section>
+</section>
+<section id="id15">
+<h2>7. 두 길이 같은 답을 내는 지수<a class="headerlink" href="#id15" title="Link to this heading">#</a></h2>
+<p>유형 사이 불평등을 구하는 길은 두 가지다.</p>
+<p><strong>길 1: 매끈하게 하기.</strong> 앞에서처럼 모든 사람의 소득을 그 유형의 평균으로 바꿔 유형 안의 차이를 지우고, 이 분포의 불평등을 유형 사이 불평등으로 삼는다.</p>
+<p><strong>길 2: 표준화하기.</strong> 거꾸로 유형 사이의 차이를 지운다. 각 사람의 소득에 (전체 평균 ÷ 유형 평균)을 곱해 모든 유형의 평균을 전체 평균과 같게 만들면, 남은 불평등은 유형 안의 것뿐이다. 전체 불평등에서 이것을 빼면 유형 사이 불평등이 된다.</p>
+<p>두 길이 같은 답을 내면 그 지수를 경로 독립적(path independent)이라고 한다. 표 5-7에서 보듯이 MLD만 두 길의 답이 같다. 타일 지수는 길 2의 답이 39% 크고, GE(2)는 두 배가 넘는다.</p>
+<p><strong>표 5-7. 유형 사이 불평등을 구하는 두 길</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>지수</p></th>
+<th class="head text-right"><p>길 1(매끈하게 하기)</p></th>
+<th class="head text-right"><p>길 2(표준화하기)</p></th>
+<th class="head text-right"><p>차이</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>MLD</p></td>
+<td class="text-right"><p>0.02413</p></td>
+<td class="text-right"><p>0.02413</p></td>
+<td class="text-right"><p>0.00000</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>타일 지수</p></td>
+<td class="text-right"><p>0.02475</p></td>
+<td class="text-right"><p>0.03436</p></td>
+<td class="text-right"><p>−0.00961</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>GE(2)</p></td>
+<td class="text-right"><p>0.02575</p></td>
+<td class="text-right"><p>0.05894</p></td>
+<td class="text-right"><p>−0.03319</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>자료: 시뮬레이션 데이터(5장 실습 코드 8절).</p>
+<p>Roemer and Trannoy (2016)는 Foster and Shneyerov (2000)를 들어 MLD가 이 성질을 가진다고 설명하고, Checchi and Peragine (2010)과 Ferreira and Gignoux (2011) 같은 많은 연구가 MLD를 사용하는 까닭으로 가법 분해 가능성과 경로 독립성을 든다(6장, 10장). 두 길은 이 논문이 소개하는 직접 불공정(direct unfairness), 공정성 격차(fairness gap)와 같은 생각에서 나왔다(6장, 12장).</p>
+</section>
+<section id="id16">
+<h2>8. 어떤 지수를 선택할까<a class="headerlink" href="#id16" title="Link to this heading">#</a></h2>
+<section id="id17">
+<h3>기회 불평등 연구가 사용한 지수<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<p>Roemer and Trannoy (2016)는 기회 불평등 연구에 거의 모든 불평등 지수가 사용되었다고 말한다. 표 5-8은 논문이 드는 예를 정리한 것이다.</p>
+<p><strong>표 5-8. 기회 불평등 연구가 사용한 지수</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>지수</p></th>
+<th class="head text-left"><p>연구</p></th>
+<th class="head text-left"><p>이 책에서 다루는 곳</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>지니 계수</p></td>
+<td class="text-left"><p>Lefranc et al. (2008), Almås et al. (2011)</p></td>
+<td class="text-left"><p>8장</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>지니 계수와 순위에 의존하지 않는 지수</p></td>
+<td class="text-left"><p>Aaberge et al. (2011)</p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>타일 지수</p></td>
+<td class="text-left"><p>Bourguignon et al. (2007)</p></td>
+<td class="text-left"><p>7장</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>MLD</p></td>
+<td class="text-left"><p>Checchi and Peragine (2010), Ferreira and Gignoux (2011)</p></td>
+<td class="text-left"><p>6장, 10장</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>여러 지수</p></td>
+<td class="text-left"><p>Pistolesi (2009), Björklund et al. (2012)</p></td>
+<td class="text-left"><p></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>분산</p></td>
+<td class="text-left"><p>Jusot et al. (2013)</p></td>
+<td class="text-left"><p>12장</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 소득의 연구는 모두 상대 지수를 사용하고, 건강의 연구는 분산을 사용한다.<br />
+자료: Roemer and Trannoy (2016)의 6.3.3절.</p>
+<p>Roemer는 소득에는 가장 좋은 지수가 따로 없다고 말한다. 지니 계수 같은 순위에 의존하는 지수는 확률적 지배와 잘 이어지고, 일반화 엔트로피 계열은 깔끔하게 나뉜다. 그래도 소득에서는 MLD가 두드러진다고 정리한다.</p>
+<p>Roemer는 사회 후생 함수(social welfare function)에서 끌어낸 Atkinson (1970)의 지수, 즉 앳킨슨 지수(Atkinson index)가 거의 사용되지 않은 까닭을, 기회의 평등 이론이 효용만으로 사회를 판단하는 후생주의가 아니기 때문일 것이라고 추측한다(1장 2절).</p>
+</section>
+<section id="id18">
+<h3>건강은 왜 분산으로 측정하나<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<p>소득에서는 상대 지수가 자연스럽다고 흔히 본다. 모두에게 100만 원씩 주면 가난한 사람의 처지가 상대적으로 더 나아지기 때문이다. 건강은 다르다. 의학이 발전해 모든 사람이 1년씩 더 산다면 불평등이 줄었다고 해야 할까? Roemer는 이때 기대수명의 불평등이 그대로라고 말하는 것이 자연스럽다고 본다. 그래서 건강에는 같은 양을 더해도 변하지 않는, 즉 이동 불변(translation invariance)인 분산이 이치에 맞다고 말한다.</p>
+<p>평균 78세, 표준편차 8년으로 뽑은 1,000명의 가상 사망 나이로 확인하면(표 5-9), 모두가 1년, 10년 더 살게 될 때 지니 계수와 MLD는 줄지만 분산은 그대로다. 어느 쪽이 맞는지는 수학이 아니라 판단의 문제다. 다만 건강 지표가 자가 평가 건강(1~5점)처럼 단위가 임의적인 값이면 상대 지수는 아예 뜻이 없다. 5점이 1점의 다섯 배 건강하다고 말할 수 없기 때문이다. Roemer는 건강에서는 분산이 더 나은 선택일 수 있다고 정리한다. 분산은 회귀분석으로 환경과 노력의 몫으로 나눌 수도 있다(12장).</p>
+<p><strong>표 5-9. 모두가 더 오래 살게 될 때의 지수</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p></p></th>
+<th class="head text-right"><p>지금</p></th>
+<th class="head text-right"><p>모두 1년 더</p></th>
+<th class="head text-right"><p>모두 10년 더</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>분산</p></td>
+<td class="text-right"><p>62.25</p></td>
+<td class="text-right"><p>62.25</p></td>
+<td class="text-right"><p>62.25</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>지니 계수</p></td>
+<td class="text-right"><p>0.0572</p></td>
+<td class="text-right"><p>0.0565</p></td>
+<td class="text-right"><p>0.0507</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>MLD</p></td>
+<td class="text-right"><p>0.00526</p></td>
+<td class="text-right"><p>0.00513</p></td>
+<td class="text-right"><p>0.00411</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>자료: 시뮬레이션 데이터(5장 실습 코드 9절).</p>
+</section>
+<section id="id19">
+<h3>분야마다<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<p>다른 분야에도 같은 기준을 적용할 수 있다. 0이 “없음”을 뜻하고 두 배가 “두 배 많음”을 뜻하는 소득 같은 결과라면 상대 지수를 사용할 수 있고, 그렇지 않으면 분산 같은 절대 지수를 사용한다. 시험 점수는 대개 평균 500, 표준편차 100처럼 정해 놓고 만든 점수라서 0과 비율에 뜻이 없다. 이 점은 뒤에서 PISA 점수의 기회 불평등을 측정할 때 다시 다룬다(11장).</p>
+<p>다음 장은 이 도구를 실제 데이터에 사용한다. 이탈리아 데이터로 유형을 나누고 MLD로 유형 사이 불평등의 몫을 구한 Checchi and Peragine (2010)을 따라간다.</p>
+</section>
+</section>
+<section id="id20">
+<h2>직접 해 보기<a class="headerlink" href="#id20" title="Link to this heading">#</a></h2>
+<p>이 장의 실습 코드는 주피터 노트북 파일 <a class="reference download internal" download="" href="../_downloads/8753338217dc6ae75fc305f51cd81d8d/python-notebook.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">python-notebook.ipynb</span></code></a>다. 설명 글과 파이썬 코드가 번갈아 들어 있어서, 위에서부터 차례로 실행하며 따라 할 수 있다. 열 명의 마을과 3,000명의 가상 사회로 다음을 차례로 해 본다.</p>
+<ol class="arabic simple">
+<li><p>일곱 가지 지수를 함수로 만들어 계산한다.</p></li>
+<li><p>로렌츠 곡선을 그리고 그 넓이로 지니 계수를 구한다.</p></li>
+<li><p>마을을 바꿔 가며 지수가 지키는 성질을 확인한다.</p></li>
+<li><p>같은 금액을 옮기는 곳에 따라 지수가 얼마나 줄어드는지 비교한다.</p></li>
+<li><p>로렌츠 곡선이 교차하는 두 마을에서 지수의 답이 엇갈리는 것을 확인한다.</p></li>
+<li><p>가상 사회의 불평등을 유형 사이와 유형 안으로 나누고, 지니 계수에서 나머지가 남는 것을 확인한다.</p></li>
+<li><p>유형 사이 불평등을 구하는 두 길을 비교한다.</p></li>
+<li><p>가상의 사망 나이로 절대 지수와 상대 지수의 차이를 확인한다.</p></li>
+</ol>
+<p>가상 사회의 숫자를 바꿔 가며 다시 실행해 보자. 예를 들어 세 유형의 퍼짐을 같게 하면 지수마다의 기회 불평등 비율이 서로 가까워지는지 확인할 수 있다.</p>
+<p>숫자를 바꿔 가며 확인하는 문제는 실습 코드 10절에 있다.</p>
+</section>
+<section id="id21">
+<h2>참고문헌<a class="headerlink" href="#id21" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Aaberge, R., M. Mogstad, and V. Peragine (2011). “Measuring Long-Term Inequality of Opportunity.” <em>Journal of Public Economics</em> 95(3~4), 193~204.</p></li>
+<li><p>Almås, I., A. W. Cappelen, J. T. Lind, E. Ø. Sørensen, and B. Tungodden (2011). “Measuring Unfair (In)equality.” <em>Journal of Public Economics</em> 95(7~8), 488~499.</p></li>
+<li><p>Atkinson, A. B. (1970). “On the Measurement of Inequality.” <em>Journal of Economic Theory</em> 2(3), 244~263.</p></li>
+<li><p>Björklund, A., M. Jäntti, and J. E. Roemer (2012). “Equality of Opportunity and the Distribution of Long-Run Income in Sweden.” <em>Social Choice and Welfare</em> 39(2~3), 675~696.</p></li>
+<li><p>Bourguignon, F., F. H. G. Ferreira, and M. Menéndez (2007). “Inequality of Opportunity in Brazil.” <em>Review of Income and Wealth</em> 53(4), 585~618.</p></li>
+<li><p>Checchi, D., and V. Peragine (2010). “Inequality of Opportunity in Italy.” <em>Journal of Economic Inequality</em> 8(4), 429~450.</p></li>
+<li><p>Ferreira, F. H. G., and J. Gignoux (2011). “The Measurement of Inequality of Opportunity: Theory and an Application to Latin America.” <em>Review of Income and Wealth</em> 57(4), 622~657.</p></li>
+<li><p>Foster, J. E., and A. A. Shneyerov (2000). “Path Independent Inequality Measures.” <em>Journal of Economic Theory</em> 91(2), 199~222.</p></li>
+<li><p>Jusot, F., S. Tubeuf, and A. Trannoy (2013). “Circumstances and Efforts: How Important Is Their Correlation for the Measurement of Inequality of Opportunity in Health?” <em>Health Economics</em> 22(12), 1470~1495.</p></li>
+<li><p>Lefranc, A., N. Pistolesi, and A. Trannoy (2008). “Inequality of Opportunities vs. Inequality of Outcomes: Are Western Societies All Alike?” <em>Review of Income and Wealth</em> 54(4), 513~546.</p></li>
+<li><p>Pistolesi, N. (2009). “Inequality of Opportunity in the Land of Opportunities, 1968~2001.” <em>Journal of Economic Inequality</em> 7(4), 411~433.</p></li>
+<li><p>Roemer, J. E., and A. Trannoy (2016). “Equality of Opportunity: Theory and Measurement.” <em>Journal of Economic Literature</em> 54(4), 1288~1332.</p></li>
+<li><p>Shorrocks, A. F. (1980). “The Class of Additively Decomposable Inequality Measures.” <em>Econometrica</em> 48(3), 613~625.</p></li>
+</ul>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./05-indices"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../04-policy/python-notebook.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">실습 — 예산이 주어지면 누구에게 줘야 하나</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="python-notebook.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">실습 — 불평등을 측정하는 지수</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 열 명의 마을</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 일곱 개의 지수</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">지수의 식과 값</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">로렌츠 곡선과 지니 계수</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">3. 지수가 지켜야 할 성질</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">네 가지 실험</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">절대 지수와 상대 지수</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">4. 어디에서 나누느냐에 따라</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">5. 지수끼리 엇갈릴 때</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">6. 유형 사이와 유형 안으로 나누기</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">세 유형의 가상 사회</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">일반화 엔트로피 계열의 분해</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">지니 계수는 깔끔하게 나뉘지 않는다</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">7. 두 길이 같은 답을 내는 지수</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">8. 어떤 지수를 선택할까</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">기회 불평등 연구가 사용한 지수</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">건강은 왜 분산으로 측정하나</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">분야마다</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">직접 해 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">참고문헌</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선</p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

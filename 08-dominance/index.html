@@ -1,0 +1,1151 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="8장 분포를 통째로 비교하기" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book7/08-dominance/index.html" />
+<meta property="og:site_name" content="기회 불평등의 측정" />
+<meta property="og:description" content="앞의 두 장은 기회 불평등을 숫자 하나로 요약했지만, 두 방법 모두 결국 유형 사이 평균의 차이를 비교한다. 평균만 보면 놓치는 것이 있다. 두 집안에서 자란 사람들의 평균 소득이 같은데, 한 집안 출신은 대부분 평균 근처에서 벌고 다른 집안 출신은 크게 버는 사람과 아주 적게 버..." />
+<meta name="description" content="앞의 두 장은 기회 불평등을 숫자 하나로 요약했지만, 두 방법 모두 결국 유형 사이 평균의 차이를 비교한다. 평균만 보면 놓치는 것이 있다. 두 집안에서 자란 사람들의 평균 소득이 같은데, 한 집안 출신은 대부분 평균 근처에서 벌고 다른 집안 출신은 크게 버는 사람과 아주 적게 버..." />
+
+    <title>8장 분포를 통째로 비교하기 &#8212; 기회 불평등의 측정</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f5eb68b4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '08-dominance/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="실습 — 분포를 통째로 비교하기" href="python-notebook.html" />
+    <link rel="prev" title="실습 — 브라질의 기회 불평등을 회귀분석으로 측정하기" href="../07-regression/python-notebook.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00-preface/index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="기회 불평등의 측정"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="기회 불평등의 측정"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">1부 기본 개념</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01-fairness/index.html">1장 어떤 불평등이 불공정한가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01-fairness/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02-simulation/index.html">2장 같은 사회, 다른 판단</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02-simulation/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03-effort/index.html">3장 같은 출발선의 사람끼리 비교하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03-effort/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04-policy/index.html">4장 기회를 평등하게 하는 정책</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04-policy/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">2부 측정 도구</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05-indices/index.html">5장 불평등을 측정하는 지수</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05-indices/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06-types/index.html">6장 유형으로 나눠 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06-types/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07-regression/index.html">7장 회귀분석으로 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07-regression/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">8장 분포를 통째로 비교하기</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09-pitfalls/index.html">9장 측정의 함정</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09-pitfalls/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">3부 여러 분야에 적용</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10-income/index.html">10장 소득: 나라마다 얼마나 다른가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10-income/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../11-education/index.html">11장 교육: 시험 점수의 출발선</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../11-education/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../12-health/index.html">12장 건강: 타고난 것과 사는 방식</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../12-health/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../13-ethnicity/index.html">13장 인종·민족·이민: 출신이 만드는 기회의 차이</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../13-ethnicity/python-notebook.html">실습 — 출신이 만드는 기회의 차이</a></li>
+
+
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">4부 측정의 쓰임과 한계</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../14-development/index.html">14장 기회의 평등으로 경제 발전을 새롭게 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../14-development/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../15-conclusion/index.html">15장 맺음: 기회 불평등을 측정한다는 것</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../15-conclusion/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">덧붙이며</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../16-roemer/index.html">덧붙이며: John Roemer — 기회의 평등을 계산한 사람</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../16-roemer/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book7" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/08-dominance/index.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>8장 분포를 통째로 비교하기</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 어느 집에서 태어날지 선택한다면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 원 연구와 데이터</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">아홉 나라의 데이터</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">시뮬레이션 데이터</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">3. 1차 확률적 지배</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">누적분포함수 다시 보기</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">1차 확률적 지배</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">4. 2차 확률적 지배</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">위험을 싫어하는 사람</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">왜 2차 확률적 지배인가</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">일반화 로렌츠 곡선</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">기회의 평등의 세 정의</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">5. 표본에서 검정하기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">6. 아홉 나라</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">7. “같다”와 “구별하지 못한다”</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">8. 지니 기회 지수</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">지수</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">수익과 위험</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">9. 기회 불평등과 결과 불평등</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">10. 유형이 세 개뿐이다</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">11. 다른 분야에서</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">직접 해 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">참고문헌</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>8장 분포를 통째로 비교하기<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>앞의 두 장은 기회 불평등을 숫자 하나로 요약했지만, 두 방법 모두 결국 유형 사이 평균의 차이를 비교한다. 평균만 보면 놓치는 것이 있다. 두 집안에서 자란 사람들의 평균 소득이 같은데, 한 집안 출신은 대부분 평균 근처에서 벌고 다른 집안 출신은 크게 버는 사람과 아주 적게 버는 사람으로 나뉜다고 하자. 평균으로는 두 집안의 기회가 같다. 그러나 둘 가운데 하나를 선택해 태어나야 한다면, 많은 사람은 앞의 집안을 선택할 것이다.</p>
+<p>이 장은 평균 대신 유형별 소득 분포 전체를 비교한 Lefranc et al. (2008)을 따라간다. 원 연구는 어떤 유형의 분포도 다른 유형의 분포보다 확실히 낫지 않을 때 기회가 평등하다고 정의하고, “확실히 낫다”를 확률적 지배(stochastic dominance)로 판정해 1990년대 서구 아홉 나라를 비교했다. 이 장의 길잡이는 Roemer and Trannoy (2016)의 6.3.1절과 6.4절이다.</p>
+<section id="id2">
+<h2>1. 어느 집에서 태어날지 선택한다면<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>태어나기 전에 어느 집안에서 태어날지 선택할 수 있다고 해 보자. 아는 것은 그 집안 출신들이 어른이 되어 버는 소득의 분포뿐이고, 내가 그 분포의 어디에 놓일지는 모른다. 그림 8-1은 평균이 같은 두 집안의 소득 분포를 그린 것이다.</p>
+<p><strong>그림 8-1. 평균은 같고 퍼진 정도가 다른 두 소득 분포</strong></p>
+<a class="reference internal image-reference" href="../_images/two-lotteries.png"><img alt="../_images/two-lotteries.png" src="../_images/two-lotteries.png" style="width: 700px;" />
+</a>
+<p>주: 두 분포 모두 평균이 1이다.</p>
+<p>그림 8-1에서 보듯이 가 집안 출신은 소득이 평균 근처에 모여 있다. 아래 10%의 경계가 평균의 0.70배, 위 10%의 경계가 1.34배다. 나 집안 출신은 넓게 퍼져 있어서 아래 10%의 경계가 0.35배, 위 10%의 경계가 1.86배다.</p>
+<p>이 결정은 복권을 선택하는 것과 같다. 평균이 같다면 덜 퍼진 쪽을 선택하는 사람, 즉 위험을 싫어하는(risk-averse) 사람은 소득이 아주 적을 위험을 피할 수 있는 가 집안을 선택한다. 크게 벌 가능성에 끌리는 사람은 나 집안을 선택할 수도 있다.</p>
+<p>원 연구는 이 상황에서 기회의 평등을 이렇게 정의했다. 집안을 선택하는 사람 모두가 한 집안을 다른 집안보다 낫다고 판단하지는 않는다면, 두 집안 사이에 기회는 평등하다. 반대로 누구나 한 집안을 선택한다면 그 집안이 유리하고, 기회는 불평등하다.</p>
+</section>
+<section id="id3">
+<h2>2. 원 연구와 데이터<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p><strong>연구 소개: Lefranc et al. (2008)의 서구 아홉 나라 비교</strong></p>
+<ul class="simple">
+<li><p>나라와 데이터: 벨기에, 프랑스, 영국, 서독, 이탈리아, 네덜란드, 노르웨이, 스웨덴, 미국. 1990년대 전반의 가구 조사로, 각국 전문가들이 Roemer et al. (2003)의 비교 연구를 위해 모은 데이터다.</p></li>
+<li><p>대상: 25~40살 남성 가구주(서독은 25~50살). 나라마다 778~2,763명, 모두 11,670명이다.</p></li>
+<li><p>유형: 아버지의 학력(프랑스와 영국은 아버지의 직업)으로 나눈 세 유형. Ed1이 가장 불리하고 Ed3이 가장 유리하다.</p></li>
+<li><p>결과: 가구 소득을 가구원 수의 제곱근으로 나누고, 다시 그 나라의 평균 소득으로 나눈 값. 세금과 이전 전의 소득과 뒤의 소득(가처분소득)을 모두 보았다.</p></li>
+<li><p>방법: 유형마다 소득 분포를 추정하고, 두 유형씩 2차 확률적 지배를 검정했다. 이에 더해 지니 계수를 넓힌 지니 기회 지수를 만들고, 그것을 수익과 위험으로 나눴다.</p></li>
+<li><p>핵심 결과: 스웨덴만 세 유형의 분포가 모두 같았다. 프랑스, 이탈리아, 네덜란드, 미국은 세 쌍 모두 한 유형이 다른 유형을 지배했다. 기회 불평등과 결과 불평등의 상관계수는 0.674였다.</p></li>
+</ul>
+</div></blockquote>
+<section id="id4">
+<h3>아홉 나라의 데이터<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>국제 소득 데이터에는 부모에 관한 정보가 없어서, 원 연구는 각국 전문가들이 자기 나라의 가구 조사에서 소득과 아버지의 학력이나 직업을 모아 맞춘 데이터를 사용했다. 소득은 그 나라의 평균으로 나눴다. 그래서 어느 나라든 평균 소득이 1이고, 0.85는 “그 나라 평균의 85%”라는 뜻이다.</p>
+<p>표본이 나라마다 1천 명 안팎이라 유형은 세 개뿐이다. 학력의 경계는 나라의 교육 제도에 맞춰 따로 정했다. 예를 들어 미국은 아버지의 교육 연수가 12년 미만, 12년, 12년 초과로 나눴고, 이탈리아는 5년 미만, 5~7년, 7년 초과로 나눴다.</p>
+</section>
+<section id="id5">
+<h3>시뮬레이션 데이터<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>원 연구의 데이터는 공개되지 않아서, 실습은 원 연구의 구조를 본뜬 시뮬레이션 데이터를 사용한다. 나라 이름은 원 연구를 따르지만 소득은 모두 만든 값이다.</p>
+<ul class="simple">
+<li><p>유형마다 사람 수는 원 연구와 같다.</p></li>
+<li><p>유형 안의 소득은 오른쪽 꼬리가 긴 소득 분포를 나타낼 때 흔히 사용하는 로그정규분포를 따르게 했다(5장 6절).</p></li>
+<li><p>나라 전체의 지니 계수와 뒤에서 볼 지니 기회 지수가 원 연구의 값과 같아지도록 유형 사이 차이의 크기와 유형 안 퍼짐의 크기를 맞췄다.</p></li>
+<li><p>서독은 유리한 유형일수록 소득이 넓게 퍼지게 하고, 이탈리아는 Ed1이 넓게 퍼지게 했다. 원 연구가 두 나라에서 본 모습이다.</p></li>
+</ul>
+<p>표 8-1은 유형별 사람 수와 시뮬레이션 데이터의 평균 소득을 보여 준다.</p>
+<p><strong>표 8-1. 유형별 사람 수와 평균 소득(가처분소득, 나라 평균 = 1)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>나라</p></th>
+<th class="head text-left"><p>사람 수 Ed1 / Ed2 / Ed3</p></th>
+<th class="head text-right"><p>Ed1의 비중</p></th>
+<th class="head text-right"><p>평균 Ed1</p></th>
+<th class="head text-right"><p>평균 Ed2</p></th>
+<th class="head text-right"><p>평균 Ed3</p></th>
+<th class="head text-right"><p>Ed3 ÷ Ed1</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>스웨덴</p></td>
+<td class="text-left"><p>411 / 228 / 178</p></td>
+<td class="text-right"><p>50%</p></td>
+<td class="text-right"><p>0.965</p></td>
+<td class="text-right"><p>1.019</p></td>
+<td class="text-right"><p>1.057</p></td>
+<td class="text-right"><p>1.10</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>네덜란드</p></td>
+<td class="text-left"><p>478 / 784 / 486</p></td>
+<td class="text-right"><p>27%</p></td>
+<td class="text-right"><p>0.919</p></td>
+<td class="text-right"><p>0.993</p></td>
+<td class="text-right"><p>1.091</p></td>
+<td class="text-right"><p>1.19</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>노르웨이</p></td>
+<td class="text-left"><p>465 / 170 / 143</p></td>
+<td class="text-right"><p>60%</p></td>
+<td class="text-right"><p>0.944</p></td>
+<td class="text-right"><p>1.051</p></td>
+<td class="text-right"><p>1.121</p></td>
+<td class="text-right"><p>1.19</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>서독</p></td>
+<td class="text-left"><p>856 / 142 / 114</p></td>
+<td class="text-right"><p>77%</p></td>
+<td class="text-right"><p>0.964</p></td>
+<td class="text-right"><p>1.053</p></td>
+<td class="text-right"><p>1.204</p></td>
+<td class="text-right"><p>1.25</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>영국</p></td>
+<td class="text-left"><p>388 / 301 / 273</p></td>
+<td class="text-right"><p>40%</p></td>
+<td class="text-right"><p>0.919</p></td>
+<td class="text-right"><p>0.969</p></td>
+<td class="text-right"><p>1.149</p></td>
+<td class="text-right"><p>1.25</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>벨기에</p></td>
+<td class="text-left"><p>423 / 338 / 165</p></td>
+<td class="text-right"><p>46%</p></td>
+<td class="text-right"><p>0.890</p></td>
+<td class="text-right"><p>1.074</p></td>
+<td class="text-right"><p>1.130</p></td>
+<td class="text-right"><p>1.27</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>프랑스</p></td>
+<td class="text-left"><p>1,272 / 699 / 792</p></td>
+<td class="text-right"><p>46%</p></td>
+<td class="text-right"><p>0.883</p></td>
+<td class="text-right"><p>1.026</p></td>
+<td class="text-right"><p>1.165</p></td>
+<td class="text-right"><p>1.32</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>미국</p></td>
+<td class="text-left"><p>386 / 373 / 372</p></td>
+<td class="text-right"><p>34%</p></td>
+<td class="text-right"><p>0.814</p></td>
+<td class="text-right"><p>0.993</p></td>
+<td class="text-right"><p>1.200</p></td>
+<td class="text-right"><p>1.47</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>이탈리아</p></td>
+<td class="text-left"><p>268 / 724 / 441</p></td>
+<td class="text-right"><p>19%</p></td>
+<td class="text-right"><p>0.689</p></td>
+<td class="text-right"><p>0.943</p></td>
+<td class="text-right"><p>1.283</p></td>
+<td class="text-right"><p>1.86</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 사람 수는 원 연구와 같고, 평균 소득은 시뮬레이션 데이터의 값이다. Ed3 ÷ Ed1의 크기 순으로 놓았다.<br />
+자료: 사람 수는 Lefranc et al. (2008)의 표 2. 평균은 시뮬레이션 데이터(8장 실습 코드 3절).</p>
+<p>표 8-1에서 보듯이 모든 나라에서 Ed3의 평균이 Ed1보다 높다. 그 차이는 스웨덴에서 가장 작아 1.10배이고, 이탈리아에서 가장 커 1.86배다. 서독은 1.25배로 영국과 같아, 평균만 보면 중간쯤인 나라다. 그런데 원 연구는 서독을 기회 불평등이 가장 작은 나라의 하나로 꼽았다. 서독은 사람의 77%가 Ed1에 몰려 있다는 점도 눈여겨보자. 원 연구는 유형 비중이 이렇게 치우쳐 기회 불평등이 작게 나올 수 있다고 직접 경고했다.</p>
+</section>
+</section>
+<section id="id6">
+<h2>3. 1차 확률적 지배<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<section id="id7">
+<h3>누적분포함수 다시 보기<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>누적분포함수 <span class="math notranslate nohighlight">\(F(y)\)</span>는 소득이 <span class="math notranslate nohighlight">\(y\)</span> 이하인 사람의 비율이다(3장 3절). 같은 소득 <span class="math notranslate nohighlight">\(y\)</span>에서 곡선이 낮을수록 그 소득 이하에 머무는 사람이 적으므로 더 좋은 분포다. 그림 8-2는 세 나라의 유형별 누적분포함수를 그린 것이다.</p>
+<p><strong>그림 8-2. 세 나라의 유형별 소득 누적분포함수</strong></p>
+<a class="reference internal image-reference" href="../_images/cdf-three.png"><img alt="../_images/cdf-three.png" src="../_images/cdf-three.png" style="width: 700px;" />
+</a>
+<p>주: 가처분소득을 나라 평균으로 나눈 값이다.<br />
+자료: 시뮬레이션 데이터(8장 실습 코드 4절).</p>
+<p>그림 8-2에서 보듯이 세 나라의 모습이 다르다.</p>
+<ul class="simple">
+<li><p>스웨덴: 세 곡선이 거의 겹친다.</p></li>
+<li><p>미국: Ed1의 곡선이 가장 위에, Ed3의 곡선이 가장 아래에 있고, 어디에서도 교차하지 않는다.</p></li>
+<li><p>서독: 소득이 평균의 0.6배쯤 되는 곳까지는 Ed3의 곡선이 Ed1보다 위에 있고, 그 위에서는 아래에 있다. Ed3 출신은 크게 벌 가능성도 크지만 아주 적게 벌 위험도 크다. 서독 Ed3의 아래 10% 경계는 평균의 0.43배로 Ed1의 0.51배보다 낮고, 위 10% 경계는 2.16배로 Ed1의 1.53배보다 높다.</p></li>
+</ul>
+</section>
+<section id="id8">
+<h3>1차 확률적 지배<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>미국처럼 한 유형의 곡선이 다른 유형의 곡선보다 어디에서나 낮거나 같고 어딘가에서는 확실히 낮으면, 그 유형이 다른 유형을 1차 확률적 지배로 지배한다고 한다. 유형 A가 유형 B를 1차 확률적으로 지배한다는 것을 식으로 쓰면 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[F_A(y) \le F_B(y) \quad \text{모든 } y \text{에서}\]</div>
+<p>소득이 많을수록 좋다고 여기는 사람이라면, 위험을 좋아하든 싫어하든 누구나 B보다 A에서 태어나기를 선택한다는 뜻이다.</p>
+<p>표본에서는 곡선 전체가 아니라 몇 개의 점에서 비교한다. 실습에서는 두 유형을 합친 분포의 5%, 10%, …, 95% 분위수 19개 점을 사용한다. 미국의 Ed3과 Ed1을 비교하면 19개 점 모두에서 <span class="math notranslate nohighlight">\(F_{Ed3}(y) - F_{Ed1}(y)\)</span>가 음수로, −0.05에서 −0.31 사이다. 서독은 소득이 낮은 쪽 네 점에서 양수이고 나머지에서 음수이므로, Ed3과 Ed1 사이에 1차 확률적 지배가 없다.</p>
+<p>그렇다고 두 유형의 기회가 같다고 말할 수는 없다. 그림 8-1의 가 집안과 나 집안도 곡선이 교차하지만, 위험을 싫어하는 사람이라면 누구나 가 집안을 선택한다. 1차 확률적 지배는 너무 강한 조건이어서 이런 경우를 가려내지 못한다.</p>
+</section>
+</section>
+<section id="id9">
+<h2>4. 2차 확률적 지배<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<section id="id10">
+<h3>위험을 싫어하는 사람<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<p>조건을 조금 약하게 해서 위험을 싫어하는 사람만 생각해 보자. 평균 1을 확실히 받는 것과 반반의 확률로 0.5나 1.5를 받는 것 가운데 앞의 것을 선택하는 사람이다. 위험을 싫어하는 사람이라면 누구나 B보다 A를 선택할 때, A가 B를 2차 확률적 지배(second-order stochastic dominance)로 지배한다고 한다.</p>
+<p>Roemer and Trannoy (2016)는 이 기준을 유형 보상 원칙(6장 6절)을 넓힌 것으로 소개한다. 두 유형의 평균이 같아도 한쪽의 분산이 더 크면 위험을 싫어하는 사람은 다른 쪽을 선택할 것이므로, 두 유형의 기회가 같다고 할 수 없다는 것이다.</p>
+</section>
+<section id="id11">
+<h3>왜 2차 확률적 지배인가<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<p>원 연구의 설명은 이렇다. Roemer의 모형처럼 결과가 환경과 노력으로 정해지고 사람이 자기 노력을 안다면, 결과에 불확실성이 없으므로 1차 확률적 지배로 충분하다. 그러나 같은 노력을 해도 운에 따라 결과가 달라질 수 있고, 데이터에서는 노력과 운을 가려낼 수 없는 경우가 많다. 그러면 한 유형에서 태어나는 것은 복권을 받는 것과 같다. 원 연구는 이 위험의 요소가 2차 확률적 지배를 택하는 핵심 근거라고 했다.</p>
+<p>이 선택에는 가치 판단이 들어 있다. 위험을 좋아하는 사람이라면 서독의 Ed3을 선택할 수도 있다. 원 연구는 위험을 싫어하는 사람의 판단을 기준으로 삼았고, 그 기준을 받아들이지 않는 사람에게는 다음 소절에서 볼 서독의 결론도 달라진다.</p>
+</section>
+<section id="id12">
+<h3>일반화 로렌츠 곡선<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<p>2차 확률적 지배를 그림으로 확인하는 도구가 일반화 로렌츠 곡선(generalized Lorenz curve)이다. 로렌츠 곡선(5장 2절)은 소득이 낮은 사람부터 줄을 세워 아래쪽 <span class="math notranslate nohighlight">\(p\)</span> 비율의 사람들이 전체 소득의 몇 퍼센트를 버는지 그린 곡선이다. 일반화 로렌츠 곡선 <span class="math notranslate nohighlight">\(GL(p)\)</span>는 아래쪽 <span class="math notranslate nohighlight">\(p\)</span> 비율의 사람들이 버는 소득의 합을 전체 사람 수로 나눈 값으로, 로렌츠 곡선에 평균 소득을 곱한 것과 같다. <span class="math notranslate nohighlight">\(p = 1\)</span>에서 곡선의 높이는 평균 소득이다.</p>
+<p>Shorrocks (1983)는 A의 일반화 로렌츠 곡선이 B의 곡선보다 모든 <span class="math notranslate nohighlight">\(p\)</span>에서 높거나 같으면 A가 B를 2차 확률적으로 지배한다는 것, 즉 두 조건이 같다는 것을 보여 주었다. 이 결과는 로렌츠 곡선이 교차하지 않으면 이전 원리를 지키는 모든 상대 지수가 같은 순위를 낸다는 Atkinson (1970)의 결과(5장 5절)를 넓힌 것이다. 일반화 로렌츠 곡선은 평균까지 반영하므로, 평균이 다른 두 분포도 지수를 선택하지 않고 순위를 매길 수 있다.</p>
+<p>그림 8-3은 미국과 서독의 Ed1과 Ed3의 일반화 로렌츠 곡선을 그린 것이다.</p>
+<p><strong>그림 8-3. 미국과 서독의 일반화 로렌츠 곡선(Ed1과 Ed3)</strong></p>
+<a class="reference internal image-reference" href="../_images/gl-curves.png"><img alt="../_images/gl-curves.png" src="../_images/gl-curves.png" style="width: 700px;" />
+</a>
+<p>주: 가처분소득을 나라 평균으로 나눈 값으로 그렸다.<br />
+자료: 시뮬레이션 데이터(8장 실습 코드 6절).</p>
+<p>그림 8-3에서 보듯이 미국은 Ed3의 곡선이 처음부터 끝까지 Ed1보다 위에 있다. <span class="math notranslate nohighlight">\(p = 0.5\)</span>에서 Ed1은 0.242, Ed3은 0.369다. 곡선의 끝은 두 유형의 평균 소득으로, 0.814와 1.200이다. Ed3이 Ed1을 2차 확률적으로 지배한다.</p>
+<p>서독은 곡선의 끝이 0.964와 1.204로 Ed3이 높지만, 아래쪽에서는 Ed3의 곡선이 조금 낮다. <span class="math notranslate nohighlight">\(p = 0.5\)</span>에서 Ed1은 0.319, Ed3은 0.313이다. 곡선이 교차하므로 2차 확률적 지배로도 순서를 정할 수 없다. 원 연구의 정의로는 서독의 Ed1과 Ed3 사이에서 기회의 평등이 깨졌다고 말할 수 없다.</p>
+<p>1차 확률적 지배가 있으면 2차 확률적 지배도 있지만, 그 반대는 성립하지 않는다.</p>
+</section>
+<section id="id13">
+<h3>기회의 평등의 세 정의<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<p>Roemer의 정의(강한 기회의 평등)는 가장 엄격해서 모든 유형의 분포가 같아야 한다. 분포가 같으면 같은 순위에 있는 사람은 어느 유형이든 같은 소득을 번다(3장 6절). 원 연구의 정의(약한 기회의 평등)는 어느 두 유형 사이에도 2차 확률적 지배가 없으면 된다. 분포가 달라도 교차한다면 기회의 평등이 깨졌다고 하지 않는다. 원 연구는 Roemer의 정의가 실제로는 성립하기 어렵다고 보았다. 어느 한 유형이 다른 유형을 2차 확률적으로 지배하면, 위험을 싫어하는 사람은 누구나 그 유형을 선택하므로 기회가 불평등하다.</p>
+</section>
+</section>
+<section id="id14">
+<h2>5. 표본에서 검정하기<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<p>표본으로 그린 곡선은 우연에 따라 달라지므로 통계적 검정이 필요하다. 원 연구는 Davidson and Duclos (2000)의 방법을 사용했고, 실습은 그 생각을 단순하게 옮긴다.</p>
+<ol class="arabic simple">
+<li><p>19개 점(<span class="math notranslate nohighlight">\(p\)</span> = 5%, 10%, …, 95%)에서 두 유형의 일반화 로렌츠 곡선의 차이를 구한다.</p></li>
+<li><p>각 차이의 표준오차를 부트스트랩(4장 4절)으로 구한다. 유형마다 표본을 200번 다시 뽑는다.</p></li>
+<li><p>차이를 표준오차로 나눈 <span class="math notranslate nohighlight">\(t\)</span>값을 구한다. 한 점만 검정한다면 <span class="math notranslate nohighlight">\(|t|\)</span>가 1.96을 넘을 때 유의하다고 하지만, 19개 점을 한꺼번에 검정하면 그 가운데 하나쯤은 우연히 1.96을 넘기 쉽다. 그래서 5%를 비교 횟수 19로 나눈 0.26%를 점마다의 기준으로 삼는다. 이 기준에 해당하는 임계값이 3.01이다. 이것을 본페로니 보정(Bonferroni correction)이라고 한다.</p></li>
+<li><p>모든 <span class="math notranslate nohighlight">\(|t|\)</span>가 임계값보다 작으면 “같다(=)”고 본다. 한쪽 방향으로만 유의한 점이 있으면 “지배(&lt;2 또는 &gt;2)”, 양쪽 방향으로 유의한 점이 모두 있으면 “교차(?)”다.</p></li>
+</ol>
+<p>원 연구도 먼저 두 분포가 같은지 검정하고, 같지 않으면 지배를 검정했다. 그림 8-4는 세 나라에서 Ed3과 Ed1의 일반화 로렌츠 곡선의 차이와 검정의 띠를 그린 것이다.</p>
+<p><strong>그림 8-4. 일반화 로렌츠 곡선의 차이(Ed3에서 Ed1을 뺀 값)와 검정의 띠</strong></p>
+<a class="reference internal image-reference" href="../_images/gl-test.png"><img alt="../_images/gl-test.png" src="../_images/gl-test.png" style="width: 700px;" />
+</a>
+<p>주: 옅은 파란 띠는 각 점에서 차이 ± 3.01 × 부트스트랩 표준오차다. 띠가 0의 선을 덮지 않는 점에서 차이가 유의하다.<br />
+자료: 시뮬레이션 데이터(8장 실습 코드 7절).</p>
+<p>그림 8-4에서 보듯이 미국은 19개 점 모두에서 띠가 0보다 위에 있어 Ed3이 Ed1을 지배한다(Ed1 &lt;2 Ed3). 스웨덴은 차이가 작지만 띠가 0보다 위에 있는 점이 12개이고 아래로 유의한 점은 없어서, 이 표본에서는 Ed3이 Ed1을 지배한다고 판정된다. 서독은 곡선이 교차하지만 띠가 모든 점에서 0을 덮어 “같다”로 판정된다. Ed3이 114명뿐이고 소득이 넓게 퍼져 있어서, 차이를 가려낼 만큼 표본이 크지 않기 때문이다.</p>
+</section>
+<section id="id15">
+<h2>6. 아홉 나라<a class="headerlink" href="#id15" title="Link to this heading">#</a></h2>
+<p>나라마다 세 쌍(Ed1과 Ed2, Ed1과 Ed3, Ed2와 Ed3)을 검정한다. 표 8-2는 시뮬레이션 데이터의 검정 결과를 원 연구의 가처분소득 결과와 함께 놓은 것이다.</p>
+<p><strong>표 8-2. 2차 확률적 지배 검정의 결과(가처분소득)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>나라</p></th>
+<th class="head text-center"><p>Ed1–Ed2 원 연구</p></th>
+<th class="head text-center"><p>Ed1–Ed2 실습</p></th>
+<th class="head text-center"><p>Ed1–Ed3 원 연구</p></th>
+<th class="head text-center"><p>Ed1–Ed3 실습</p></th>
+<th class="head text-center"><p>Ed2–Ed3 원 연구</p></th>
+<th class="head text-center"><p>Ed2–Ed3 실습</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>스웨덴</p></td>
+<td class="text-center"><p>=</p></td>
+<td class="text-center"><p>=</p></td>
+<td class="text-center"><p>=</p></td>
+<td class="text-center"><p><strong>&lt;2</strong></p></td>
+<td class="text-center"><p>=</p></td>
+<td class="text-center"><p>=</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>서독</p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p><strong>=</strong></p></td>
+<td class="text-center"><p>?</p></td>
+<td class="text-center"><p><strong>=</strong></p></td>
+<td class="text-center"><p>=</p></td>
+<td class="text-center"><p><strong>&gt;2</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>노르웨이</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p><strong>=</strong></p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>=</p></td>
+<td class="text-center"><p>=</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>벨기에</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>=</p></td>
+<td class="text-center"><p>=</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>영국</p></td>
+<td class="text-center"><p>=</p></td>
+<td class="text-center"><p>=</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>프랑스</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>이탈리아</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>네덜란드</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>미국</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+<td class="text-center"><p>&lt;2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: “&lt;2”는 앞의 유형이 뒤의 유형에 2차 확률적으로 지배된다는 뜻이고, “&gt;2”는 앞의 유형이 뒤의 유형을 지배한다는 뜻이다. “=”는 같음, “?”는 교차다. 굵은 글씨는 원 연구와 다른 칸이다.<br />
+자료: 원 연구는 Lefranc et al. (2008)의 표 4. 실습은 시뮬레이션 데이터(8장 실습 코드 8절).</p>
+<p>원 연구는 지배가 몇 번 나오는지로 나라를 다음과 같이 묶었다.</p>
+<ul class="simple">
+<li><p>스웨덴: 세 쌍이 모두 같다. 강한 기회의 평등이 성립한 유일한 나라다. 세금과 이전 전의 소득에서도 그랬다.</p></li>
+<li><p>서독: 한 쌍은 같음, 두 쌍은 교차. 원 연구의 정의로는 기회가 평등하다.</p></li>
+<li><p>영국, 벨기에, 노르웨이: 두 쌍은 지배, 한 쌍은 같음.</p></li>
+<li><p>프랑스, 이탈리아, 네덜란드, 미국: 세 쌍 모두 지배. 아버지의 학력이나 직업이 높을수록 소득 분포가 낫다는 순서가 뚜렷하다.</p></li>
+</ul>
+<p>대부분의 쌍에서는 1차 확률적 지배로도 같은 결과가 나왔고, 주로 서독만 예외였다.</p>
+<p>실습은 검정 결과에 맞추지 않았는데도 27칸 가운데 22칸이 원 연구와 같다. 다른 다섯 칸은 두 종류의 나라에서 나온다. 유형 사이 차이가 작은 스웨덴과 노르웨이에서는 표본의 우연에 따라 “같다”와 “지배”가 오간다. 서독은 시뮬레이션의 모집단에서 세 쌍의 곡선이 모두 교차하게 만들었지만, Ed2와 Ed3이 각각 150명이 안 되어 표본에서는 교차의 일부만 잡힌다. Ed2와 Ed3의 쌍에서는 Ed3의 아래쪽이 낮은 부분만 유의하게 잡혀, Ed2가 Ed3을 지배한다는 이상한 판정이 나왔다.</p>
+<p>세금과 이전 전의 소득과 가처분소득의 검정 결과는 벨기에와 서독을 빼면 같았다. 재분배 정책이 출신의 영향을 완전히 지우지는 못한다는 뜻이다. 그래도 모든 나라에서 가처분소득의 유형별 누적분포함수는 세금과 이전 전보다 서로 가까웠다. 재분배는 출신에 따른 차이를 줄이지만 순서를 바꿀 만큼은 아니다. 유형 안 소득의 퍼짐, 즉 위험에서도 재분배의 흔적이 보인다. 로렌츠 곡선으로 위험의 순서가 정해지는 쌍만 보면, 세금과 이전 전에는 언제나 불리한 유형의 소득이 더 퍼져 있었는데 가처분소득에서는 그런 경우가 3분의 1로 줄었다.</p>
+</section>
+<section id="id16">
+<h2>7. “같다”와 “구별하지 못한다”<a class="headerlink" href="#id16" title="Link to this heading">#</a></h2>
+<p>실습에서 스웨덴의 Ed1과 Ed3은 “지배”로 나왔다. 시뮬레이션의 스웨덴은 유형 사이에 작은 평균 차이를 넣어 만들었으므로, 모집단에서는 Ed3이 Ed1을 지배한다. 같은 모집단에서 원 연구 크기(Ed1 411명, Ed3 178명)의 표본을 20번 뽑아 Ed1과 Ed3을 검정하면, 20번 가운데 15번이 “같다”다. 실습의 “지배”는 차이를 운 좋게 잡아낸 경우였다. 표본을 2배로 키우면 “같다”가 40%, 4배로 키우면 20%로 줄고, 8배가 되면 20번 모두 “지배”다(8장 실습 코드 11절). 모집단은 그대로인데 표본 크기만으로 판정이 바뀐다.</p>
+<p>그러므로 검정이 “같다”고 판정한 것은 “같다는 가설을 기각하지 못했다”는 뜻이지, 같다는 증거가 아니다. 원 연구는 프랑스의 표본을 노르웨이 크기로 줄여도 결과가 같다고 보고했지만, 작은 나라의 표본을 키우면 어떻게 될지는 알 수 없다. 원 연구의 스웨덴에서 “분포가 같다”는 결론도 표본 크기의 한계 안에서 받아들여야 한다. Ed2와 Ed3이 각각 150명이 안 되는 서독도 같은 걱정이 있다.</p>
+</section>
+<section id="id17">
+<h2>8. 지니 기회 지수<a class="headerlink" href="#id17" title="Link to this heading">#</a></h2>
+<section id="id18">
+<h3>지수<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<p>확률적 지배는 순서만 말해 준다. 프랑스와 미국은 모두 세 쌍이 지배인데, 어느 나라가 더 불평등한지는 말하지 못한다. 그래서 원 연구는 숫자 하나로 된 지니 기회 지수(Gini opportunity index, GO)를 함께 만들었다.</p>
+<p>먼저 유형 <span class="math notranslate nohighlight">\(s\)</span>의 기회를 그 유형의 일반화 로렌츠 곡선 아래 넓이의 두 배로 측정한다. 이 값은 <span class="math notranslate nohighlight">\(\mu_s(1 - \text{Gini}_s)\)</span>와 같다. <span class="math notranslate nohighlight">\(\mu_s\)</span>는 유형의 평균 소득이고 <span class="math notranslate nohighlight">\(\text{Gini}_s\)</span>는 유형 안의 지니 계수다. 평균이 높을수록, 유형 안의 소득이 고를수록 기회가 크다. Yitzhaki (1979)가 한 사회의 만족도로 제안한 값이기도 하다.</p>
+<p>유형들을 이 값이 작은 것부터 <span class="math notranslate nohighlight">\(1, 2, \ldots\)</span>로 줄 세우면 지니 기회 지수는 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[\text{GO} = \frac{1}{\mu} \sum_{i&lt;j} p_i\, p_j \big(\mu_j(1-\text{Gini}_j) - \mu_i(1-\text{Gini}_i)\big)\]</div>
+<p><span class="math notranslate nohighlight">\(p_i\)</span>는 유형 <span class="math notranslate nohighlight">\(i\)</span>에 속한 사람의 비중이고, <span class="math notranslate nohighlight">\(\mu\)</span>는 전체 평균 소득이다. 두 유형씩 짝을 지어 기회의 차이를 구하고, 두 유형의 비중을 곱해 더한 뒤 전체 평균 소득으로 나눈 것이다. 지니 계수와 같은 생각이어서 유형마다 사람이 한 명씩이면 GO는 보통의 지니 계수와 같아진다. 모든 유형의 분포가 같으면 0이다.</p>
+<p>이 식에는 두 가지 성질이 있다. 하나는 유형의 비중이 곱해진다는 것이다. 서독처럼 77%가 한 유형에 몰려 있으면, 다른 두 유형과의 차이가 커도 짝마다 곱하는 <span class="math notranslate nohighlight">\(p_i p_j\)</span>가 작아 GO가 작게 나온다. 다른 하나는 GO가 결코 지니 계수보다 크지 않고, 유형을 잘게 나눌수록 커진다는 것이다. 그래서 유형의 수가 같은 나라끼리만 비교해야 한다.</p>
+</section>
+<section id="id19">
+<h3>수익과 위험<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<p>유형의 기회 <span class="math notranslate nohighlight">\(\mu_s(1 - \text{Gini}_s)\)</span>에서 평균 소득 <span class="math notranslate nohighlight">\(\mu_s\)</span>는 그 유형이라는 복권의 수익(return)이고, <span class="math notranslate nohighlight">\(1 - \text{Gini}_s\)</span>는 위험(risk)이 작은 정도다. 원 연구는 GO를 이 두 부분으로 나눴다.</p>
+<ul class="simple">
+<li><p>수익 부분: 두 유형씩 비교할 때 유형 안의 지니 계수를 두 유형의 평균으로 같게 맞춘 뒤 구한 GO. 평균 소득의 차이에서 오는 몫이다.</p></li>
+<li><p>위험 부분: 두 유형씩 비교할 때 평균 소득을 두 유형의 평균으로 같게 맞춘 뒤 구한 GO. 유형 안 불평등의 차이에서 오는 몫이다. 유리한 유형이 더 고르면 양수, 더 퍼져 있으면 음수다.</p></li>
+</ul>
+<p>두 부분을 더하면 GO다. 표 8-3은 아홉 나라의 GO와 그 분해, 그리고 결과 불평등인 지니 계수를 보여 준다.</p>
+<p><strong>표 8-3. 지니 기회 지수와 그 분해(가처분소득, × 100)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>나라</p></th>
+<th class="head text-right"><p>GO 원 연구</p></th>
+<th class="head text-right"><p>GO 실습</p></th>
+<th class="head text-right"><p>수익 원 연구</p></th>
+<th class="head text-right"><p>수익 실습</p></th>
+<th class="head text-right"><p>위험 원 연구</p></th>
+<th class="head text-right"><p>위험 실습</p></th>
+<th class="head text-right"><p>지니 원 연구</p></th>
+<th class="head text-right"><p>지니 실습</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>서독</p></td>
+<td class="text-right"><p>0.88</p></td>
+<td class="text-right"><p>0.87</p></td>
+<td class="text-right"><p>1.98</p></td>
+<td class="text-right"><p>2.13</p></td>
+<td class="text-right"><p>−1.10</p></td>
+<td class="text-right"><p>−1.26</p></td>
+<td class="text-right"><p>25.83</p></td>
+<td class="text-right"><p>25.81</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>스웨덴</p></td>
+<td class="text-right"><p>1.09</p></td>
+<td class="text-right"><p>1.64</p></td>
+<td class="text-right"><p>1.37</p></td>
+<td class="text-right"><p>1.65</p></td>
+<td class="text-right"><p>−0.28</p></td>
+<td class="text-right"><p>−0.01</p></td>
+<td class="text-right"><p>18.26</p></td>
+<td class="text-right"><p>17.97</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>노르웨이</p></td>
+<td class="text-right"><p>2.18</p></td>
+<td class="text-right"><p>2.47</p></td>
+<td class="text-right"><p>2.98</p></td>
+<td class="text-right"><p>2.82</p></td>
+<td class="text-right"><p>−0.80</p></td>
+<td class="text-right"><p>−0.36</p></td>
+<td class="text-right"><p>21.50</p></td>
+<td class="text-right"><p>22.42</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>네덜란드</p></td>
+<td class="text-right"><p>2.97</p></td>
+<td class="text-right"><p>2.77</p></td>
+<td class="text-right"><p>3.07</p></td>
+<td class="text-right"><p>2.60</p></td>
+<td class="text-right"><p>−0.10</p></td>
+<td class="text-right"><p>0.17</p></td>
+<td class="text-right"><p>25.10</p></td>
+<td class="text-right"><p>24.61</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>영국</p></td>
+<td class="text-right"><p>3.45</p></td>
+<td class="text-right"><p>3.56</p></td>
+<td class="text-right"><p>3.65</p></td>
+<td class="text-right"><p>3.46</p></td>
+<td class="text-right"><p>−0.20</p></td>
+<td class="text-right"><p>0.10</p></td>
+<td class="text-right"><p>30.58</p></td>
+<td class="text-right"><p>29.48</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>프랑스</p></td>
+<td class="text-right"><p>4.22</p></td>
+<td class="text-right"><p>4.34</p></td>
+<td class="text-right"><p>5.14</p></td>
+<td class="text-right"><p>4.84</p></td>
+<td class="text-right"><p>−0.91</p></td>
+<td class="text-right"><p>−0.51</p></td>
+<td class="text-right"><p>25.09</p></td>
+<td class="text-right"><p>25.30</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>벨기에</p></td>
+<td class="text-right"><p>4.58</p></td>
+<td class="text-right"><p>4.57</p></td>
+<td class="text-right"><p>4.14</p></td>
+<td class="text-right"><p>4.43</p></td>
+<td class="text-right"><p>0.43</p></td>
+<td class="text-right"><p>0.14</p></td>
+<td class="text-right"><p>18.85</p></td>
+<td class="text-right"><p>18.52</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>미국</p></td>
+<td class="text-right"><p>6.93</p></td>
+<td class="text-right"><p>6.61</p></td>
+<td class="text-right"><p>6.54</p></td>
+<td class="text-right"><p>6.15</p></td>
+<td class="text-right"><p>0.38</p></td>
+<td class="text-right"><p>0.46</p></td>
+<td class="text-right"><p>30.43</p></td>
+<td class="text-right"><p>29.62</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>이탈리아</p></td>
+<td class="text-right"><p>7.64</p></td>
+<td class="text-right"><p>8.14</p></td>
+<td class="text-right"><p>7.27</p></td>
+<td class="text-right"><p>7.51</p></td>
+<td class="text-right"><p>0.36</p></td>
+<td class="text-right"><p>0.63</p></td>
+<td class="text-right"><p>32.98</p></td>
+<td class="text-right"><p>33.79</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 원 연구의 GO가 작은 순으로 놓았다. 수익과 위험은 원 연구의 식 (8)로 나눈 것이고, 두 부분을 더하면 GO다.<br />
+자료: 원 연구는 Lefranc et al. (2008)의 표 6, 표 7, 표 A2. 실습은 시뮬레이션 데이터(8장 실습 코드 9절).</p>
+<p>표 8-3에서 보듯이 원 연구는 GO로 나라를 세 그룹으로 나눴다. 기회 불평등이 가장 작은 서독, 스웨덴, 노르웨이, 중간인 네덜란드, 영국, 프랑스, 벨기에, 가장 큰 미국과 이탈리아다.</p>
+<p>어느 나라에서나 수익 부분, 즉 평균 소득의 차이가 GO의 대부분을 차지한다. 원 연구에서 아홉 나라 가운데 여섯 나라는 위험 부분이 음수였다. 불리한 유형의 소득이 오히려 덜 퍼져 있어, 위험의 차이가 수익의 차이를 일부 상쇄한다는 뜻이다. 벨기에, 이탈리아, 미국에서는 반대로 불리한 유형이 더 넓게 퍼져 있어 기회 불평등을 키웠다. 다만 원 연구의 위험 검정에서 그 차이가 유의한 것은 이탈리아뿐이었다.</p>
+<p>서독을 다시 보자. Ed3의 평균은 Ed1의 1.25배로 영국과 같았는데, GO는 영국의 4분의 1쯤으로 아홉 나라 가운데 가장 작다. 까닭은 두 가지다. 하나는 77%가 Ed1에 몰려 있어 수익 부분이 영국 3.65의 절반쯤인 1.98이라는 것이다. 다른 하나는 위험 부분이 −1.10으로 가장 크게 음수라는 것이다. 원 연구의 경고처럼, 첫째 까닭은 데이터의 한계일 수 있다.</p>
+</section>
+</section>
+<section id="id20">
+<h2>9. 기회 불평등과 결과 불평등<a class="headerlink" href="#id20" title="Link to this heading">#</a></h2>
+<p>결과가 불평등한 나라는 기회도 불평등할까? 반드시 그럴 까닭은 없다. 기회가 평등해도 노력이 크게 다르면 결과는 불평등할 수 있다. 그림 8-5는 가로축에 결과 불평등(지니 계수), 세로축에 기회 불평등(GO)을 놓은 것이다.</p>
+<p><strong>그림 8-5. 결과 불평등과 기회 불평등(가처분소득)</strong></p>
+<a class="reference internal image-reference" href="../_images/go-gini.png"><img alt="../_images/go-gini.png" src="../_images/go-gini.png" style="width: 700px;" />
+</a>
+<p>주: 왼쪽은 원 연구의 표 7과 표 A2의 값이다. 상관계수는 이 값들로 다시 계산한 것으로, 원 연구 본문에 적힌 0.674와 조금 다르다.<br />
+자료: 원 연구는 Lefranc et al. (2008)의 표 7과 표 A2. 오른쪽은 시뮬레이션 데이터(8장 실습 코드 10절).</p>
+<p>그림 8-5에서 보듯이 결과가 불평등한 나라일수록 기회도 불평등한 경향이 있다. 스웨덴과 노르웨이는 두 불평등이 모두 작고, 미국과 이탈리아는 모두 크다. 원 연구는 두 불평등의 상관계수가 0.674라고 보고하고, 소득 불평등이 큰 나라에서 세대 간 이동성이 낮다는 다른 연구들과 같은 결론이라고 해석했다. Roemer and Trannoy (2016)도 이 상관을 인용한다.</p>
+<p>그러나 원 연구는 미국과 이탈리아를 빼면 상관계수가 0.187로 떨어진다는 단서도 붙였다. 표 7의 값으로 다시 계산해도 0.63에서 0.12로, 시뮬레이션에서도 0.63에서 0.02로 떨어진다. 나라가 아홉 곳뿐이면 두 나라가 상관계수를 거의 정한다. 벨기에는 결과 불평등이 스웨덴만큼 작은데 기회 불평등은 중간이고, 서독은 결과 불평등이 중간인데 기회 불평등은 가장 작다. 두 불평등은 같은 것이 아니다.</p>
+<p>GO는 소득을 나라 평균으로 나눠 계산하므로 생활 수준 차이를 보지 못한다. 기회 불평등이 큰 나라가 1인당 소득이 높다면, 그 나라의 가장 불리한 유형이 기회가 평등한 가난한 나라의 가장 불리한 유형보다 잘살 수 있다. 원 연구는 이 아홉 나라에서 그런 맞바꿈이 보이지 않는다고 했다. 가장 불리한 유형의 평균 소득으로 나라의 발전을 다시 측정하는 방법은 뒤에서 다룬다(14장).</p>
+</section>
+<section id="id21">
+<h2>10. 유형이 세 개뿐이다<a class="headerlink" href="#id21" title="Link to this heading">#</a></h2>
+<p>원 연구는 유형을 아버지의 학력이나 직업 하나로만 나눴고, 어머니의 학력, 부모의 소득, 자란 지역, 형제의 수 같은 환경은 들어가지 않았다. 관찰하지 못한 환경이 있으면 측정한 기회 불평등은 하한이다. 앞에서 본 것처럼 GO도 유형을 잘게 나눌수록 커진다.</p>
+<p>원 연구는 표본을 25~40살로 제한했다는 점에서도 자기 결과가 하한이라고 적었다. 경력이 쌓일수록 소득이 오르는 정도는 학력과 출신이 좋을수록 크므로, 일생 전체로 보면 출신에 따른 차이가 젊을 때보다 클 것이다.</p>
+<p>그래도 이런 불완전한 관찰이 결론을 무너뜨리지는 않는다. Roemer and Trannoy (2016)는 Lefranc et al. (2009)의 결과를 소개한다. 관찰한 환경만으로 나눈 유형 사이에 분포가 다르면, 모든 환경을 관찰하더라도 기회는 평등하지 않다. 관찰한 유형별 분포가 같은지를 확인하는 것은 여전히 기회의 평등의 필요조건이라는 것이다. Roemer and Trannoy (2016)는 이 결과가 확률적 지배의 도구를 사용할 길을 열었다고 평가한다.</p>
+</section>
+<section id="id22">
+<h2>11. 다른 분야에서<a class="headerlink" href="#id22" title="Link to this heading">#</a></h2>
+<p>확률적 지배는 소득 밖에서도 사용된다. Roemer and Trannoy (2016)는 건강의 예를 든다. Rosa Dias (2009)는 영국의 데이터로, Trannoy et al. (2010)은 프랑스의 데이터로 Lefranc et al. (2009)이 제안한 확률적 지배의 조건을 검정했다. 유형은 아버지의 직업으로 나눴고, 두 나라 모두 자가 평가 건강에서 출신에 따른 기회 불평등이 있다는 결과였다. 자가 평가 건강은 “아주 좋다”에서 “아주 나쁘다”까지 몇 단계뿐이어서 평균을 내기가 어색하지만, “좋다 이하인 사람의 비율”처럼 누적 비율은 자연스럽게 구할 수 있다. 이 연구들은 뒤에서 다룬다(12장).</p>
+<p>Roemer and Trannoy (2016)는 스웨덴의 연구도 소개한다. Björklund et al. (2012)은 부모의 학력, 부모의 소득, 본인의 지능지수(IQ) 등으로 유형을 나누고 유형별 소득의 누적분포함수를 그렸다. 부모의 학력이나 소득으로 나눈 유형의 곡선은 원 연구가 스웨덴에서 본 것처럼 꽤 가까웠지만, 지능지수로 나눈 유형에서는 차이가 더 뚜렷했다. 유형을 무엇으로 나누느냐에 따라 같은 나라에서도 그림이 달라진다.</p>
+<p>어느 분야든 계산의 순서는 이 장과 같고, “같다”는 판정이 나오면 표본이 차이를 가려낼 만큼 컸는지 먼저 물어야 한다.</p>
+<p>다음 장은 관찰하지 못한 환경, 노력과 환경이 얽혀 있을 때의 문제, 나이와 성별, 상관과 인과처럼 지금까지의 측정 방법에 공통으로 따라다니는 함정을 하나의 가상 사회에서 차례로 확인한다.</p>
+</section>
+<section id="id23">
+<h2>직접 해 보기<a class="headerlink" href="#id23" title="Link to this heading">#</a></h2>
+<p>이 장의 실습 코드는 주피터 노트북 파일 <a class="reference download internal" download="" href="../_downloads/47a7351810bd7ee68ab9d43364b6ef5c/python-notebook.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">python-notebook.ipynb</span></code></a>다. 설명 글과 파이썬 코드가 번갈아 들어 있어서, 위에서부터 차례로 실행하며 따라 할 수 있다. 원 연구의 표본 구조를 본뜬 아홉 나라의 시뮬레이션 데이터로 다음을 차례로 해 본다.</p>
+<ol class="arabic simple">
+<li><p>나라마다 세 유형의 소득을 로그정규분포로 만들고, 유형별 평균을 비교한다.</p></li>
+<li><p>유형별 누적분포함수를 그리고 1차 확률적 지배를 확인한다.</p></li>
+<li><p>일반화 로렌츠 곡선을 그리고 2차 확률적 지배를 확인한다.</p></li>
+<li><p>부트스트랩으로 표준오차를 구해 두 유형씩 검정하고, 아홉 나라의 결과를 원 연구와 비교한다.</p></li>
+<li><p>표본 크기를 바꿔 가며 “같다”는 판정이 어떻게 달라지는지 확인한다.</p></li>
+<li><p>지니 기회 지수를 계산하고 수익과 위험으로 나눈다.</p></li>
+<li><p>기회 불평등과 결과 불평등의 상관을 구한다.</p></li>
+</ol>
+<p>데이터를 내려받을 필요가 없고, 처음부터 끝까지 1분이 안 걸린다. 실습 코드 2절의 파라미터를 바꿔 다시 실행해 보자. 예를 들어 서독의 유형별 퍼짐을 모두 같게 하면, 평균의 차이는 그대로인데 검정과 지니 기회 지수가 어떻게 바뀌는지 확인할 수 있다. 숫자를 바꿔 가며 확인하는 문제는 실습 코드 12절에 있다.</p>
+</section>
+<section id="id24">
+<h2>참고문헌<a class="headerlink" href="#id24" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Björklund, A., M. Jäntti, and J. E. Roemer (2012). “Equality of Opportunity and the Distribution of Long-Run Income in Sweden.” <em>Social Choice and Welfare</em> 39(2~3), 675~696.</p></li>
+<li><p>Atkinson, A. B. (1970). “On the Measurement of Inequality.” <em>Journal of Economic Theory</em> 2(3), 244~263.</p></li>
+<li><p>Davidson, R., and J.-Y. Duclos (2000). “Statistical Inference for Stochastic Dominance and for the Measurement of Poverty and Inequality.” <em>Econometrica</em> 68(6), 1435~1464.</p></li>
+<li><p>Lefranc, A., N. Pistolesi, and A. Trannoy (2008). “Inequality of Opportunities vs. Inequality of Outcomes: Are Western Societies All Alike?” <em>Review of Income and Wealth</em> 54(4), 513~546.</p></li>
+<li><p>Lefranc, A., N. Pistolesi, and A. Trannoy (2009). “Equality of Opportunity and Luck: Definitions and Testable Conditions, with an Application to Income in France.” <em>Journal of Public Economics</em> 93(11~12), 1189~1207.</p></li>
+<li><p>Roemer, J. E., R. Aaberge, U. Colombino, J. Fritzell, S. P. Jenkins, A. Lefranc, et al. (2003). “To What Extent Do Fiscal Regimes Equalize Opportunities for Income Acquisition among Citizens?” <em>Journal of Public Economics</em> 87(3~4), 539~565.</p></li>
+<li><p>Roemer, J. E., and A. Trannoy (2016). “Equality of Opportunity: Theory and Measurement.” <em>Journal of Economic Literature</em> 54(4), 1288~1332.</p></li>
+<li><p>Rosa Dias, P. (2009). “Inequality of Opportunity in Health: Evidence from a UK Cohort Study.” <em>Health Economics</em> 18(9), 1057~1074.</p></li>
+<li><p>Shorrocks, A. F. (1983). “Ranking Income Distributions.” <em>Economica</em> 50(197), 3~17.</p></li>
+<li><p>Trannoy, A., S. Tubeuf, F. Jusot, and M. Devaux (2010). “Inequality of Opportunities in Health in France: A First Pass.” <em>Health Economics</em> 19(8), 921~938.</p></li>
+<li><p>Yitzhaki, S. (1979). “Relative Deprivation and the Gini Coefficient.” <em>Quarterly Journal of Economics</em> 93(2), 321~324.</p></li>
+</ul>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./08-dominance"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../07-regression/python-notebook.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">실습 — 브라질의 기회 불평등을 회귀분석으로 측정하기</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="python-notebook.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">실습 — 분포를 통째로 비교하기</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 어느 집에서 태어날지 선택한다면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 원 연구와 데이터</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">아홉 나라의 데이터</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">시뮬레이션 데이터</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">3. 1차 확률적 지배</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">누적분포함수 다시 보기</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">1차 확률적 지배</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">4. 2차 확률적 지배</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">위험을 싫어하는 사람</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">왜 2차 확률적 지배인가</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">일반화 로렌츠 곡선</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">기회의 평등의 세 정의</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">5. 표본에서 검정하기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">6. 아홉 나라</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">7. “같다”와 “구별하지 못한다”</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">8. 지니 기회 지수</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">지수</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">수익과 위험</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">9. 기회 불평등과 결과 불평등</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">10. 유형이 세 개뿐이다</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">11. 다른 분야에서</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">직접 해 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">참고문헌</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선</p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,1429 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="실습 — 숫자를 얼마나 믿어도 되나" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book7/09-pitfalls/python-notebook.html" />
+<meta property="og:site_name" content="기회 불평등의 측정" />
+<meta property="og:description" content="이 주피터 노트북 파일은 9장의 실습 코드다. 주피터 노트북이나 주피터랩, 구글 코랩에서 열고, 셀을 위에서부터 차례로 실행한다. 6~8장에서 기회 불평등을 측정하는 도구를 배웠다. 이 장은 그 도구를 현실 데이터에 사용할 때 빠지기 쉬운 함정을 다룬다. Roemer and Tra..." />
+<meta name="description" content="이 주피터 노트북 파일은 9장의 실습 코드다. 주피터 노트북이나 주피터랩, 구글 코랩에서 열고, 셀을 위에서부터 차례로 실행한다. 6~8장에서 기회 불평등을 측정하는 도구를 배웠다. 이 장은 그 도구를 현실 데이터에 사용할 때 빠지기 쉬운 함정을 다룬다. Roemer and Tra..." />
+
+    <title>실습 — 숫자를 얼마나 믿어도 되나 &#8212; 기회 불평등의 측정</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=f5eb68b4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '09-pitfalls/python-notebook';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="10장 소득: 나라마다 얼마나 다른가" href="../10-income/index.html" />
+    <link rel="prev" title="9장 측정의 함정" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00-preface/index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="기회 불평등의 측정"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="기회 불평등의 측정"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">1부 기본 개념</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01-fairness/index.html">1장 어떤 불평등이 불공정한가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01-fairness/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02-simulation/index.html">2장 같은 사회, 다른 판단</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02-simulation/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03-effort/index.html">3장 같은 출발선의 사람끼리 비교하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03-effort/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04-policy/index.html">4장 기회를 평등하게 하는 정책</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04-policy/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">2부 측정 도구</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05-indices/index.html">5장 불평등을 측정하는 지수</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05-indices/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06-types/index.html">6장 유형으로 나눠 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06-types/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07-regression/index.html">7장 회귀분석으로 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07-regression/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08-dominance/index.html">8장 분포를 통째로 비교하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08-dominance/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">9장 측정의 함정</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">3부 여러 분야에 적용</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10-income/index.html">10장 소득: 나라마다 얼마나 다른가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10-income/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../11-education/index.html">11장 교육: 시험 점수의 출발선</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../11-education/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../12-health/index.html">12장 건강: 타고난 것과 사는 방식</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../12-health/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../13-ethnicity/index.html">13장 인종·민족·이민: 출신이 만드는 기회의 차이</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../13-ethnicity/python-notebook.html">실습 — 출신이 만드는 기회의 차이</a></li>
+
+
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">4부 측정의 쓰임과 한계</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../14-development/index.html">14장 기회의 평등으로 경제 발전을 새롭게 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../14-development/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../15-conclusion/index.html">15장 맺음: 기회 불평등을 측정한다는 것</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../15-conclusion/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">덧붙이며</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../16-roemer/index.html">덧붙이며: John Roemer — 기회의 평등을 계산한 사람</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../16-roemer/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book7" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/09-pitfalls/python-notebook.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>실습 — 숫자를 얼마나 믿어도 되나</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">준비 — 패키지와 글꼴</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1. 가상 사회 만들기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2. 연구자의 첫 계산</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3. 함정 1 — 관찰하지 못한 환경</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">4. 함정 2 — 환경이 노력을 바꿀 때</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">5. 함정 3 — 노력을 잘못 측정하면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">6. 함정 4 — 교육 연수는 노력인가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">7. 함정 5 — 나이와 성별</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">8. 함정 6 — 상관과 인과</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">9. 한눈에 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">10. 생각해 볼 것</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>실습 — 숫자를 얼마나 믿어도 되나<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>이 주피터 노트북 파일은 9장의 실습 코드다. 주피터 노트북이나 주피터랩, 구글 코랩에서 열고, 셀을 위에서부터 차례로 실행한다.</p>
+<p>6~8장에서 기회 불평등을 측정하는 도구를 배웠다. 이 장은 그 도구를 현실 데이터에 사용할 때 빠지기 쉬운 함정을 다룬다. Roemer and Trannoy (2016)의 6.1절과 6.2.1절이 정리한 문제들이다.</p>
+<ul class="simple">
+<li><p>환경을 다 관찰하지 못한다(6.1.3절, 6.2.1절)</p></li>
+<li><p>노력이 환경의 영향을 받는다(6.2.1절)</p></li>
+<li><p>노력을 제대로 측정하지 못한다(6.1.3절)</p></li>
+<li><p>교육 연수를 노력으로 볼 수 있나(6.1.3절)</p></li>
+<li><p>나이와 성별을 어느 쪽에 둘까(6.1.4절)</p></li>
+<li><p>상관을 인과로 해석해도 되나(6.1.2절)</p></li>
+</ul>
+<p>현실 데이터로는 함정에 빠졌는지 알기 어렵다. 진짜 답을 모르기 때문이다. 그래서 이 실습 코드는 소득이 어떻게 만들어지는지 우리가 정한 <strong>가상 사회</strong>를 만들고, 연구자가 볼 수 있는 것만으로 측정한 값과 진짜 값을 비교한다.</p>
+<ol class="arabic simple">
+<li><p>가상 사회 만들기</p></li>
+<li><p>연구자의 첫 계산</p></li>
+<li><p>함정 1 — 관찰하지 못한 환경</p></li>
+<li><p>함정 2 — 환경이 노력을 바꿀 때</p></li>
+<li><p>함정 3 — 노력을 잘못 측정하면</p></li>
+<li><p>함정 4 — 교육 연수는 노력인가</p></li>
+<li><p>함정 5 — 나이와 성별</p></li>
+<li><p>함정 6 — 상관과 인과</p></li>
+<li><p>한눈에 보기</p></li>
+<li><p>생각해 볼 것</p></li>
+</ol>
+<section id="id2">
+<h2>준비 — 패키지와 글꼴<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>matplotlib의 한글 글꼴은 윈도우는 맑은 고딕(<code class="docutils literal notranslate"><span class="pre">Malgun</span> <span class="pre">Gothic</span></code>), 맥은 애플고딕(<code class="docutils literal notranslate"><span class="pre">AppleGothic</span></code>)을 사용한다. Colab은 새 셀에서 <code class="docutils literal notranslate"><span class="pre">!apt-get</span> <span class="pre">-qq</span> <span class="pre">install</span> <span class="pre">fonts-nanum</span></code>을 실행하고 런타임을 다시 시작한 뒤 <code class="docutils literal notranslate"><span class="pre">NanumGothic</span></code>을 지정한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>                       <span class="c1"># 수치 계산</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>                      <span class="c1"># 표(데이터프레임) 다루기</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.formula.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smf</span>    <span class="c1"># 회귀분석</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>          <span class="c1"># 그림</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="kn">import</span> <span class="n">PercentFormatter</span>   <span class="c1"># 눈금을 %로</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'font.family'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Malgun Gothic'</span>   <span class="c1"># 윈도우. 맥은 'AppleGothic'</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.unicode_minus'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>      <span class="c1"># 음수 부호(-) 깨짐 방지</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.linewidth'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.56</span>          <span class="c1"># 축선을 기본(0.8)의 70%로</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'xtick.major.width'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.56</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'ytick.major.width'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.56</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'lines.linewidth'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.12</span>         <span class="c1"># 선을 책 그림과 같은 굵기로(기본 1.5)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.spines.top'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>         <span class="c1"># 위·오른쪽 축선은 그리지 않는다</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.spines.right'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'font.size'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">8.5</span>                 <span class="c1"># 글자 크기도 책 그림과 같게</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.titlesize'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">8.5</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'legend.fontsize'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">7.5</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id3">
+<h2>1. 가상 사회 만들기<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 2절의 ‘소득을 만드는 재료’</p>
+<p>25~60살 어른 2만 명의 사회다. 소득을 만드는 재료는 다음과 같다.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>변수</p></th>
+<th class="head"><p>뜻</p></th>
+<th class="head"><p>연구자가 관찰하나</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>성별</p></td>
+<td><p>여성이면 1</p></td>
+<td><p>관찰한다</p></td>
+</tr>
+<tr class="row-odd"><td><p>나이</p></td>
+<td><p>25~60살</p></td>
+<td><p>관찰한다</p></td>
+</tr>
+<tr class="row-even"><td><p>부모 학력</p></td>
+<td><p>부모의 교육 연수(0~18년)</p></td>
+<td><p>관찰한다</p></td>
+</tr>
+<tr class="row-odd"><td><p>도시</p></td>
+<td><p>도시에서 자랐으면 1</p></td>
+<td><p>관찰한다</p></td>
+</tr>
+<tr class="row-even"><td><p>집안 재산</p></td>
+<td><p>자랄 때 집안의 재산. 부모 학력이 높으면 많다</p></td>
+<td><p>관찰하지 못한다</p></td>
+</tr>
+<tr class="row-odd"><td><p>타고난 능력</p></td>
+<td><p>부모에게서 물려받은 능력. 부모 학력과 같은 뿌리(부모의 능력)를 가진다</p></td>
+<td><p>관찰하지 못한다</p></td>
+</tr>
+<tr class="row-even"><td><p>교육 연수</p></td>
+<td><p>본인의 교육 연수. 부모 학력, 능력, 재산의 영향을 받는다</p></td>
+<td><p>관찰한다</p></td>
+</tr>
+<tr class="row-odd"><td><p>노력</p></td>
+<td><p>본인의 노력. 부모 학력과 집안 재산의 영향을 받는다(세기 <span class="math notranslate nohighlight">\(\rho\)</span>)</p></td>
+<td><p>관찰하지 못한다</p></td>
+</tr>
+<tr class="row-even"><td><p>근로 시간</p></td>
+<td><p>노력에 운(실직, 원하지 않는 시간제 일)이 섞인 값</p></td>
+<td><p>관찰한다</p></td>
+</tr>
+<tr class="row-odd"><td><p>운</p></td>
+<td><p>나머지 모든 우연</p></td>
+<td><p>관찰하지 못한다</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>로그 소득은 이것들의 합이다.</p>
+<div class="math notranslate nohighlight">
+\[\ln y = 8 + 0.06\,\text{나이} - 0.0006\,\text{나이}^2 - 0.20\,\text{여성} + 0.02\,\text{부모학력} + 0.10\,\text{도시} + 0.08\,\text{재산} + 0.12\,\text{능력} + 0.06\,\text{교육} + 0.12\,\text{노력} + 0.05\,\text{충격} + 0.30\,\text{운}\]</div>
+<p>부모 학력이 소득에 <strong>직접</strong> 주는 효과는 1년에 0.02(약 2%)로 작게 만들었다. 부모 학력이 높은 집의 자녀가 많이 버는 까닭의 대부분은 부모 학력 그 자체가 아니라, 그것과 함께 가는 재산과 능력과 교육이다. 8절에서 이것이 중요해진다.</p>
+<p>사회를 만드는 일을 함수로 만들어 둔다. 4절에서는 노력이 환경의 영향을 받는 세기(<span class="math notranslate nohighlight">\(\rho\)</span>)를 바꾸고, 8절에서는 부모 학력만 바꾼 사회를 다시 만든다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_society</span><span class="p">(</span><span class="n">rho</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">pe_shift</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">2013</span><span class="p">,</span> <span class="n">N</span><span class="o">=</span><span class="mi">20000</span><span class="p">):</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">female</span> <span class="o">=</span> <span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">.5</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>                       <span class="c1"># 성별</span>
+    <span class="n">age</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>                                   <span class="c1"># 나이</span>
+    <span class="n">a_par</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>                                  <span class="c1"># 부모의 능력(유전의 뿌리)</span>
+    <span class="n">e_pe</span><span class="p">,</span> <span class="n">e_w</span><span class="p">,</span> <span class="n">e_ab</span><span class="p">,</span> <span class="n">e_u</span><span class="p">,</span> <span class="n">e_s</span><span class="p">,</span> <span class="n">e_ef</span><span class="p">,</span> <span class="n">shock</span><span class="p">,</span> <span class="n">luck</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="mi">8</span><span class="p">,</span> <span class="n">N</span><span class="p">))</span>
+    <span class="n">u_urban</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+    <span class="n">pe</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="mf">2.2</span> <span class="o">*</span> <span class="p">(</span><span class="mf">.7</span> <span class="o">*</span> <span class="n">a_par</span> <span class="o">+</span> <span class="mf">.71</span> <span class="o">*</span> <span class="n">e_pe</span><span class="p">)),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">18</span><span class="p">)</span> <span class="o">+</span> <span class="n">pe_shift</span>   <span class="c1"># 부모 학력</span>
+    <span class="n">zpe</span> <span class="o">=</span> <span class="p">(</span><span class="n">pe</span> <span class="o">-</span> <span class="mi">10</span><span class="p">)</span> <span class="o">/</span> <span class="mf">2.2</span>                                         <span class="c1"># 부모 학력을 표준화한 값</span>
+    <span class="n">wealth</span> <span class="o">=</span> <span class="mf">.5</span> <span class="o">*</span> <span class="n">zpe</span> <span class="o">+</span> <span class="mf">.87</span> <span class="o">*</span> <span class="n">e_w</span>                                 <span class="c1"># 집안 재산</span>
+    <span class="n">ability</span> <span class="o">=</span> <span class="mf">.8</span> <span class="o">*</span> <span class="n">a_par</span> <span class="o">+</span> <span class="mf">.6</span> <span class="o">*</span> <span class="n">e_ab</span>                             <span class="c1"># 타고난 능력(부모 학력이 아니라 부모의 능력에서)</span>
+    <span class="n">urban</span> <span class="o">=</span> <span class="p">(</span><span class="n">u_urban</span> <span class="o">&lt;</span> <span class="mf">.3</span> <span class="o">+</span> <span class="mf">.1</span> <span class="o">*</span> <span class="p">(</span><span class="n">zpe</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>           <span class="c1"># 도시</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">12</span> <span class="o">+</span> <span class="mf">1.0</span> <span class="o">*</span> <span class="n">zpe</span> <span class="o">+</span> <span class="mf">1.0</span> <span class="o">*</span> <span class="n">ability</span> <span class="o">+</span> <span class="mf">.6</span> <span class="o">*</span> <span class="n">wealth</span> <span class="o">+</span> <span class="mf">1.2</span> <span class="o">*</span> <span class="n">e_s</span><span class="p">),</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>   <span class="c1"># 교육 연수</span>
+    <span class="n">effort</span> <span class="o">=</span> <span class="n">rho</span> <span class="o">*</span> <span class="p">(</span><span class="mf">.25</span> <span class="o">*</span> <span class="n">zpe</span> <span class="o">+</span> <span class="mf">.2</span> <span class="o">*</span> <span class="n">wealth</span><span class="p">)</span> <span class="o">+</span> <span class="n">e_ef</span>               <span class="c1"># 노력</span>
+    <span class="n">hours</span> <span class="o">=</span> <span class="n">effort</span> <span class="o">+</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">shock</span>                                  <span class="c1"># 근로 시간 = 노력 + 운</span>
+    <span class="n">lny</span> <span class="o">=</span> <span class="p">(</span><span class="mi">8</span> <span class="o">+</span> <span class="mf">.06</span> <span class="o">*</span> <span class="n">age</span> <span class="o">-</span> <span class="mf">.0006</span> <span class="o">*</span> <span class="n">age</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="mf">.20</span> <span class="o">*</span> <span class="n">female</span> <span class="o">+</span> <span class="mf">.02</span> <span class="o">*</span> <span class="n">pe</span> <span class="o">+</span> <span class="mf">.10</span> <span class="o">*</span> <span class="n">urban</span>
+           <span class="o">+</span> <span class="mf">.08</span> <span class="o">*</span> <span class="n">wealth</span> <span class="o">+</span> <span class="mf">.12</span> <span class="o">*</span> <span class="n">ability</span> <span class="o">+</span> <span class="mf">.06</span> <span class="o">*</span> <span class="n">S</span> <span class="o">+</span> <span class="mf">.12</span> <span class="o">*</span> <span class="n">effort</span> <span class="o">+</span> <span class="mf">.05</span> <span class="o">*</span> <span class="n">shock</span> <span class="o">+</span> <span class="mf">.30</span> <span class="o">*</span> <span class="n">luck</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'소득'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">lny</span><span class="p">),</span> <span class="s1">'로그소득'</span><span class="p">:</span> <span class="n">lny</span><span class="p">,</span> <span class="s1">'여성'</span><span class="p">:</span> <span class="n">female</span><span class="p">,</span> <span class="s1">'나이'</span><span class="p">:</span> <span class="n">age</span><span class="p">,</span>
+                         <span class="s1">'부모학력'</span><span class="p">:</span> <span class="n">pe</span><span class="p">,</span> <span class="s1">'도시'</span><span class="p">:</span> <span class="n">urban</span><span class="p">,</span> <span class="s1">'재산'</span><span class="p">:</span> <span class="n">wealth</span><span class="p">,</span> <span class="s1">'능력'</span><span class="p">:</span> <span class="n">ability</span><span class="p">,</span>
+                         <span class="s1">'교육'</span><span class="p">:</span> <span class="n">S</span><span class="p">,</span> <span class="s1">'노력'</span><span class="p">:</span> <span class="n">effort</span><span class="p">,</span> <span class="s1">'근로시간'</span><span class="p">:</span> <span class="n">hours</span><span class="p">})</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="n">make_society</span><span class="p">()</span>
+<span class="n">d</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>소득</th>
+      <th>로그소득</th>
+      <th>여성</th>
+      <th>나이</th>
+      <th>부모학력</th>
+      <th>도시</th>
+      <th>재산</th>
+      <th>능력</th>
+      <th>교육</th>
+      <th>노력</th>
+      <th>근로시간</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>20000.00</td>
+      <td>20000.00</td>
+      <td>20000.0</td>
+      <td>20000.00</td>
+      <td>20000.00</td>
+      <td>20000.00</td>
+      <td>20000.00</td>
+      <td>20000.00</td>
+      <td>20000.00</td>
+      <td>20000.00</td>
+      <td>20000.00</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>32690.37</td>
+      <td>10.26</td>
+      <td>0.5</td>
+      <td>42.50</td>
+      <td>10.02</td>
+      <td>0.34</td>
+      <td>-0.00</td>
+      <td>0.01</td>
+      <td>12.02</td>
+      <td>0.00</td>
+      <td>-0.00</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>18342.81</td>
+      <td>0.52</td>
+      <td>0.5</td>
+      <td>10.34</td>
+      <td>2.21</td>
+      <td>0.47</td>
+      <td>1.01</td>
+      <td>1.00</td>
+      <td>2.43</td>
+      <td>1.07</td>
+      <td>1.84</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>3395.03</td>
+      <td>8.13</td>
+      <td>0.0</td>
+      <td>25.00</td>
+      <td>2.00</td>
+      <td>0.00</td>
+      <td>-4.21</td>
+      <td>-3.92</td>
+      <td>6.00</td>
+      <td>-4.24</td>
+      <td>-7.06</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>19990.07</td>
+      <td>9.90</td>
+      <td>0.0</td>
+      <td>34.00</td>
+      <td>9.00</td>
+      <td>0.00</td>
+      <td>-0.68</td>
+      <td>-0.66</td>
+      <td>10.00</td>
+      <td>-0.73</td>
+      <td>-1.23</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>28486.25</td>
+      <td>10.26</td>
+      <td>1.0</td>
+      <td>42.00</td>
+      <td>10.00</td>
+      <td>0.00</td>
+      <td>-0.01</td>
+      <td>0.01</td>
+      <td>12.00</td>
+      <td>-0.00</td>
+      <td>-0.00</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>40746.92</td>
+      <td>10.62</td>
+      <td>1.0</td>
+      <td>51.00</td>
+      <td>11.00</td>
+      <td>1.00</td>
+      <td>0.68</td>
+      <td>0.68</td>
+      <td>14.00</td>
+      <td>0.73</td>
+      <td>1.22</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>238002.54</td>
+      <td>12.38</td>
+      <td>1.0</td>
+      <td>60.00</td>
+      <td>18.00</td>
+      <td>1.00</td>
+      <td>4.28</td>
+      <td>3.84</td>
+      <td>20.00</td>
+      <td>4.11</td>
+      <td>7.09</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>기회 불평등의 몫은 회귀로 측정한다. 로그 소득을 환경으로 회귀하고, 예측값으로 만든 소득 분포의 평균로그편차를 전체 MLD로 나눈다(5장의 MLD, 7장의 회귀). 노력처럼 기회 불평등에서 빼고 싶은 변수가 회귀에 들어 있으면, 예측값에서 그 변수의 기여를 뺀 뒤 MLD를 측정한다. Barry 방식 생각(2장 6절, 3장 4절)을 따르는 방법이다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">mld</span><span class="p">(</span><span class="n">y</span><span class="p">):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">y</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">iop_share</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">d</span><span class="p">,</span> <span class="n">remove</span><span class="o">=</span><span class="p">()):</span>
+    <span class="c1"># formula의 변수로 회귀한 예측값에서 remove 변수의 기여를 뺀 분포의 MLD / 전체 MLD</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s1">'로그소득 ~ '</span> <span class="o">+</span> <span class="n">formula</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+    <span class="n">fv</span> <span class="o">=</span> <span class="n">r</span><span class="o">.</span><span class="n">fittedvalues</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">remove</span><span class="p">:</span>
+        <span class="n">fv</span> <span class="o">-=</span> <span class="n">r</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">-</span> <span class="n">data</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">mld</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">fv</span><span class="p">))</span> <span class="o">/</span> <span class="n">mld</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'소득'</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'전체 MLD:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">mld</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'소득'</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'부모 학력과 재산의 상관:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'부모학력'</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s1">'재산'</span><span class="p">])[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span>
+      <span class="s1">'  부모 학력과 능력의 상관:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'부모학력'</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s1">'능력'</span><span class="p">])[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>전체 MLD: 0.135
+부모 학력과 재산의 상관: 0.5   부모 학력과 능력의 상관: 0.55
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id4">
+<h2>2. 연구자의 첫 계산<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 2절의 ‘연구자의 첫 계산’</p>
+<p>연구자는 성별, 부모 학력, 도시 여부를 환경으로 관찰했다. 이것으로 기회 불평등의 몫을 측정한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">obs</span> <span class="o">=</span> <span class="s1">'부모학력 + 도시 + 여성'</span>
+<span class="n">summary</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">summary</span><span class="p">[</span><span class="s1">'연구자의 첫 계산(부모 학력, 도시, 성별)'</span><span class="p">]</span> <span class="o">=</span> <span class="n">iop_share</span><span class="p">(</span><span class="n">obs</span><span class="p">)</span>
+<span class="n">r_obs</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s1">'로그소득 ~ '</span> <span class="o">+</span> <span class="n">obs</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'기회 불평등 몫:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">summary</span><span class="p">[</span><span class="s1">'연구자의 첫 계산(부모 학력, 도시, 성별)'</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'계수'</span><span class="p">:</span> <span class="n">r_obs</span><span class="o">.</span><span class="n">params</span><span class="p">,</span> <span class="s1">'표준오차'</span><span class="p">:</span> <span class="n">r_obs</span><span class="o">.</span><span class="n">bse</span><span class="p">})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'R²:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r_obs</span><span class="o">.</span><span class="n">rsquared</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'부모 학력 계수를 퍼센트로:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">r_obs</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">'부모학력'</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span>
+      <span class="s1">'  여성 계수를 퍼센트로:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">r_obs</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">'여성'</span><span class="p">])</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>기회 불평등 몫: 0.392
+              계수   표준오차
+Intercept  8.973  0.014
+부모학력       0.136  0.001
+도시         0.094  0.006
+여성        -0.206  0.006
+R²: 0.392
+부모 학력 계수를 퍼센트로: 14.5   여성 계수를 퍼센트로: -18.6
+</pre></div>
+</div>
+</div>
+</div>
+<p>연구자는 “소득 불평등의 약 40%가 기회 불평등이고, 부모 학력이 1년 높으면 소득이 15% 가까이 높다”고 보고할 것이다(로그 소득 계수 0.136은 약 15%다). 두 문장 모두 함정이 있다.</p>
+</section>
+<section id="id5">
+<h2>3. 함정 1 — 관찰하지 못한 환경<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 3절(함정 1 — 관찰하지 못한 환경)</p>
+<p>관찰한 환경으로 측정한 몫은 <strong>하한</strong>이다(6장 8절, 7장 9절). 가상 사회에서는 관찰하지 못한 환경을 하나씩 더해 볼 수 있다. 몫과 함께 부모 학력의 계수가 어떻게 변하는지 본다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[(</span><span class="s1">'관찰한 환경'</span><span class="p">,</span> <span class="n">obs</span><span class="p">),</span>
+                <span class="p">(</span><span class="s1">'+ 집안 재산'</span><span class="p">,</span> <span class="n">obs</span> <span class="o">+</span> <span class="s1">' + 재산'</span><span class="p">),</span>
+                <span class="p">(</span><span class="s1">'+ 타고난 능력'</span><span class="p">,</span> <span class="n">obs</span> <span class="o">+</span> <span class="s1">' + 재산 + 능력'</span><span class="p">)]:</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s1">'로그소득 ~ '</span> <span class="o">+</span> <span class="n">f</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'환경'</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s1">'기회 불평등 몫'</span><span class="p">:</span> <span class="n">iop_share</span><span class="p">(</span><span class="n">f</span><span class="p">),</span> <span class="s1">'부모 학력 계수'</span><span class="p">:</span> <span class="n">r</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">'부모학력'</span><span class="p">]})</span>
+<span class="n">trap1</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'환경'</span><span class="p">)</span>
+<span class="n">summary</span><span class="p">[</span><span class="s1">'+ 관찰하지 못한 환경(재산, 능력)'</span><span class="p">]</span> <span class="o">=</span> <span class="n">trap1</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="n">trap1</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>기회 불평등 몫</th>
+      <th>부모 학력 계수</th>
+    </tr>
+    <tr>
+      <th>환경</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>관찰한 환경</th>
+      <td>0.392</td>
+      <td>0.136</td>
+    </tr>
+    <tr>
+      <th>+ 집안 재산</th>
+      <td>0.449</td>
+      <td>0.103</td>
+    </tr>
+    <tr>
+      <th>+ 타고난 능력</th>
+      <td>0.535</td>
+      <td>0.057</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>환경을 더할수록 <strong>전체 몫은 커지고</strong>, <strong>부모 학력의 계수는 작아진다</strong>. 두 변화는 같은 현상에서 나온다.</p>
+<ul class="simple">
+<li><p>관찰하지 못한 환경은 “노력과 운” 쪽에 남아 몫을 작게 만든다. 그래서 전체 몫은 하한이다.</p></li>
+<li><p>관찰하지 못한 환경이 관찰한 환경과 상관이 있으면, 그 효과의 일부가 관찰한 환경의 계수에 함께 들어간다. 부모 학력의 계수 0.14에는 재산과 능력의 효과가 들어 있었다. 이것을 누락 변수 편향이라고 한다.</p></li>
+</ul>
+<p>그러니 <strong>전체 몫은 하한으로 해석할 수 있지만, 변수 하나의 계수나 몫은 위로도 아래로도 치우칠 수 있다.</strong> 13장에서 인종 하나의 몫을 따로 구할 때 이 문제를 다시 만난다.</p>
+</section>
+<section id="id6">
+<h2>4. 함정 2 — 환경이 노력을 바꿀 때<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 4절(함정 2 — 환경이 노력을 바꿀 때)</p>
+<p>이 사회에서는 부모 학력이 높고 재산이 많은 집의 자녀가 더 노력한다. 그 노력의 차이를 누구의 책임으로 볼까? 2장과 3장에서 본 두 견해다.</p>
+<ul class="simple">
+<li><p><strong>Roemer</strong> — 환경이 만든 노력의 차이는 본인 책임이 아니다. 환경만으로 회귀한다.</p></li>
+<li><p><strong>Barry</strong> — 노력은 노력이다. 노력까지 넣고 회귀한 뒤 노력의 기여를 뺀다.</p></li>
+</ul>
+<p>여기서는 연구자가 진짜 노력을 관찰했다고 가정한다(5절에서 이 가정을 거둔다). 그리고 노력이 환경의 영향을 받는 세기 <span class="math notranslate nohighlight">\(\rho\)</span>를 0에서 3까지 바꿔 가며 두 견해의 몫을 비교한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">rho</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mf">.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mi">3</span><span class="p">]:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">make_society</span><span class="p">(</span><span class="n">rho</span><span class="o">=</span><span class="n">rho</span><span class="p">)</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'rho'</span><span class="p">:</span> <span class="n">rho</span><span class="p">,</span>
+                 <span class="s1">'Roemer'</span><span class="p">:</span> <span class="n">iop_share</span><span class="p">(</span><span class="n">obs</span><span class="p">,</span> <span class="n">s</span><span class="p">),</span>
+                 <span class="s1">'Barry'</span><span class="p">:</span> <span class="n">iop_share</span><span class="p">(</span><span class="n">obs</span> <span class="o">+</span> <span class="s1">' + 노력'</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">remove</span><span class="o">=</span><span class="p">[</span><span class="s1">'노력'</span><span class="p">]),</span>
+                 <span class="s1">'노력과 부모 학력의 상관'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">s</span><span class="p">[</span><span class="s1">'노력'</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s1">'부모학력'</span><span class="p">])[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]})</span>
+<span class="n">trap2</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'rho'</span><span class="p">)</span>
+<span class="n">trap2</span><span class="p">[</span><span class="s1">'차이'</span><span class="p">]</span> <span class="o">=</span> <span class="n">trap2</span><span class="p">[</span><span class="s1">'Roemer'</span><span class="p">]</span> <span class="o">-</span> <span class="n">trap2</span><span class="p">[</span><span class="s1">'Barry'</span><span class="p">]</span>
+<span class="n">summary</span><span class="p">[</span><span class="s1">'Barry 방식(진짜 노력)'</span><span class="p">]</span> <span class="o">=</span> <span class="n">trap2</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="s1">'Barry'</span><span class="p">]</span>
+<span class="n">trap2</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Roemer</th>
+      <th>Barry</th>
+      <th>노력과 부모 학력의 상관</th>
+      <th>차이</th>
+    </tr>
+    <tr>
+      <th>rho</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0.0</th>
+      <td>0.339</td>
+      <td>0.339</td>
+      <td>-0.003</td>
+      <td>-0.000</td>
+    </tr>
+    <tr>
+      <th>0.5</th>
+      <td>0.366</td>
+      <td>0.316</td>
+      <td>0.171</td>
+      <td>0.049</td>
+    </tr>
+    <tr>
+      <th>1.0</th>
+      <td>0.392</td>
+      <td>0.289</td>
+      <td>0.327</td>
+      <td>0.103</td>
+    </tr>
+    <tr>
+      <th>1.5</th>
+      <td>0.416</td>
+      <td>0.259</td>
+      <td>0.454</td>
+      <td>0.157</td>
+    </tr>
+    <tr>
+      <th>2.0</th>
+      <td>0.439</td>
+      <td>0.229</td>
+      <td>0.554</td>
+      <td>0.210</td>
+    </tr>
+    <tr>
+      <th>2.5</th>
+      <td>0.461</td>
+      <td>0.200</td>
+      <td>0.628</td>
+      <td>0.261</td>
+    </tr>
+    <tr>
+      <th>3.0</th>
+      <td>0.482</td>
+      <td>0.173</td>
+      <td>0.684</td>
+      <td>0.308</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.5</span><span class="p">,</span> <span class="mf">2.9</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">trap2</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">trap2</span><span class="p">[</span><span class="s1">'Roemer'</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'#1F3F8F'</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s1">'Roemer 방식(환경이 만든 노력 차이도 불공정)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">trap2</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">trap2</span><span class="p">[</span><span class="s1">'Barry'</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'#D55E00'</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.23</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'s'</span><span class="p">,</span> <span class="n">ms</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">mfc</span><span class="o">=</span><span class="s1">'white'</span><span class="p">,</span>
+        <span class="n">label</span><span class="o">=</span><span class="s1">'Barry 방식(노력은 모두 본인 몫)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span><span class="n">PercentFormatter</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s1">'노력이 환경의 영향을 받는 세기 $\rho$'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'기회 불평등 몫'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">handlelength</span><span class="o">=</span><span class="mf">2.6</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/d2576ca60dbf344df2c7276f8f08c37ab23c809e046a80717c89df4b5e6f0aab.png" src="../_images/d2576ca60dbf344df2c7276f8f08c37ab23c809e046a80717c89df4b5e6f0aab.png" />
+</div>
+</div>
+<p>노력이 환경과 상관이 없으면(<span class="math notranslate nohighlight">\(\rho = 0\)</span>) 두 견해의 답이 같다. 상관이 클수록 두 답이 벌어진다. Roemer 쪽은 커지고 Barry 쪽은 작아진다.</p>
+<p>Roemer and Trannoy (2016)에 따르면, Jusot et al. (2013)은 프랑스의 건강 데이터에서 두 견해의 차이가 실제로는 작다고 결론지었다. 그 데이터에서 생활 습관(노력)과 사회적 배경(환경)의 상관이 크지 않았다면 이 그림의 왼쪽 끝에 해당한다. 다른 데이터나 다른 결과 변수에서도 차이가 작으리라는 보장은 없다. 어느 견해를 택했는지, 노력과 환경의 상관이 얼마나 되는지를 함께 보고해야 한다.</p>
+</section>
+<section id="id7">
+<h2>5. 함정 3 — 노력을 잘못 측정하면<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 5절(함정 3 — 노력을 잘못 측정하면)</p>
+<p>노력은 남이 볼 수 없는 정보다. 연구자는 대리 변수를 사용한다. 소득 연구에서 흔히 사용하는 것이 근로 시간이다. 그런데 임금 노동자의 근로 시간은 본인이 선택한 것만은 아니다(3장 4절). 원하지 않는 시간제 일, 회사가 시키는 초과 근무, 실직은 운이다.</p>
+<p>이 사회의 근로 시간은 노력에 운(충격)이 섞인 값이다. 근로 시간을 노력 대신 사용해 Barry 방식의 몫을 구해 본다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'근로 시간과 진짜 노력의 상관:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'근로시간'</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s1">'노력'</span><span class="p">])[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">r_true</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s1">'로그소득 ~ '</span> <span class="o">+</span> <span class="n">obs</span> <span class="o">+</span> <span class="s1">' + 노력'</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="n">r_hours</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s1">'로그소득 ~ '</span> <span class="o">+</span> <span class="n">obs</span> <span class="o">+</span> <span class="s1">' + 근로시간'</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="n">trap3</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">'노력 변수의 계수'</span><span class="p">:</span> <span class="p">[</span><span class="n">r_true</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">'노력'</span><span class="p">],</span> <span class="n">r_hours</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">'근로시간'</span><span class="p">]],</span>
+    <span class="s1">'부모 학력 계수'</span><span class="p">:</span> <span class="p">[</span><span class="n">r_true</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">'부모학력'</span><span class="p">],</span> <span class="n">r_hours</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">'부모학력'</span><span class="p">]],</span>
+    <span class="s1">'Barry 몫'</span><span class="p">:</span> <span class="p">[</span><span class="n">iop_share</span><span class="p">(</span><span class="n">obs</span> <span class="o">+</span> <span class="s1">' + 노력'</span><span class="p">,</span> <span class="n">remove</span><span class="o">=</span><span class="p">[</span><span class="s1">'노력'</span><span class="p">]),</span>
+                 <span class="n">iop_share</span><span class="p">(</span><span class="n">obs</span> <span class="o">+</span> <span class="s1">' + 근로시간'</span><span class="p">,</span> <span class="n">remove</span><span class="o">=</span><span class="p">[</span><span class="s1">'근로시간'</span><span class="p">])],</span>
+<span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'진짜 노력'</span><span class="p">,</span> <span class="s1">'근로 시간(운이 섞임)'</span><span class="p">])</span>
+<span class="n">trap3</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s1">'Roemer (노력 변수 없이)'</span><span class="p">,</span> <span class="s1">'Barry 몫'</span><span class="p">]</span> <span class="o">=</span> <span class="n">summary</span><span class="p">[</span><span class="s1">'연구자의 첫 계산(부모 학력, 도시, 성별)'</span><span class="p">]</span>
+<span class="n">summary</span><span class="p">[</span><span class="s1">'Barry 방식(근로 시간)'</span><span class="p">]</span> <span class="o">=</span> <span class="n">trap3</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s1">'근로 시간(운이 섞임)'</span><span class="p">,</span> <span class="s1">'Barry 몫'</span><span class="p">]</span>
+<span class="n">trap3</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>근로 시간과 진짜 노력의 상관: 0.58
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>노력 변수의 계수</th>
+      <th>부모 학력 계수</th>
+      <th>Barry 몫</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>진짜 노력</th>
+      <td>0.140</td>
+      <td>0.113</td>
+      <td>0.289</td>
+    </tr>
+    <tr>
+      <th>근로 시간(운이 섞임)</th>
+      <td>0.068</td>
+      <td>0.125</td>
+      <td>0.340</td>
+    </tr>
+    <tr>
+      <th>Roemer (노력 변수 없이)</th>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>0.392</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>근로 시간으로 측정하면 노력의 계수가 절반 아래로 줄어든다. 운이 섞인 만큼 근로 시간과 소득의 관계가 약해지기 때문이다. 측정 오차 때문에 계수가 0 쪽으로 줄어드는 이 현상을 희석 편향이라고 한다. 노력의 기여를 덜 빼게 되므로, 환경을 거쳐 노력에 반영된 몫이 다시 환경 쪽으로 돌아온다. Barry 몫은 진짜 노력으로 측정한 값과 Roemer 값의 사이로 올라간다.</p>
+<p>거꾸로 생각할 수도 있다. 운이 섞인 근로 시간을 노력으로 보면, 실직이라는 불운도 본인의 책임으로 처리된다. Roemer and Trannoy (2016)는 같은 이유로 노력을 기준으로 사람을 묶는 분위 구간 접근보다, 환경을 기준으로 묶는 유형 접근이 더 안전하다고 본다(3장 6절, 6장). 환경은 일부만 관찰될 수는 있어도 대개 잡음이 섞이지 않기 때문이다.</p>
+</section>
+<section id="id8">
+<h2>6. 함정 4 — 교육 연수는 노력인가<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 6절(함정 4 — 교육 연수는 노력인가)</p>
+<p>교육 연수도 노력 변수로 자주 사용한다. 하지만 초등학교와 중고등학교는 책임질 수 있는 나이에 이르기 전에 다닌다(3장 4절). 이 사회의 교육 연수도 부모 학력, 타고난 능력, 집안 재산으로 상당 부분 정해진다.</p>
+<p>교육 연수를 노력으로 보느냐 환경으로 보느냐에 따라 몫이 어떻게 달라지는지 본다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">r_S</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s1">'교육 ~ 부모학력 + 재산 + 능력'</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'교육 연수 가운데 부모 학력, 재산, 능력으로 설명되는 비율(R²):'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r_S</span><span class="o">.</span><span class="n">rsquared</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">trap4</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span>
+    <span class="s1">'교육은 노력(Barry 방식으로 뺀다)'</span><span class="p">:</span> <span class="n">iop_share</span><span class="p">(</span><span class="n">obs</span> <span class="o">+</span> <span class="s1">' + 교육'</span><span class="p">,</span> <span class="n">remove</span><span class="o">=</span><span class="p">[</span><span class="s1">'교육'</span><span class="p">]),</span>
+    <span class="s1">'교육을 무시(첫 계산)'</span><span class="p">:</span> <span class="n">summary</span><span class="p">[</span><span class="s1">'연구자의 첫 계산(부모 학력, 도시, 성별)'</span><span class="p">],</span>
+    <span class="s1">'교육은 환경(책임질 나이 이전의 성취)'</span><span class="p">:</span> <span class="n">iop_share</span><span class="p">(</span><span class="n">obs</span> <span class="o">+</span> <span class="s1">' + 교육'</span><span class="p">),</span>
+<span class="p">})</span>
+<span class="n">summary</span><span class="p">[</span><span class="s1">'교육을 노력으로'</span><span class="p">]</span> <span class="o">=</span> <span class="n">trap4</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">summary</span><span class="p">[</span><span class="s1">'교육을 환경으로'</span><span class="p">]</span> <span class="o">=</span> <span class="n">trap4</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+<span class="n">trap4</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>교육 연수 가운데 부모 학력, 재산, 능력으로 설명되는 비율(R²): 0.74
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>교육은 노력(Barry 방식으로 뺀다)    0.083
+교육을 무시(첫 계산)             0.392
+교육은 환경(책임질 나이 이전의 성취)    0.510
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p>교육을 노력으로 보면 몫이 크게 줄고, 환경으로 보면 늘어난다. 교육은 소득을 설명하는 힘이 큰 변수라서, 어느 쪽에 두느냐에 따라 결과가 크게 달라진다.</p>
+<p>Roemer의 입장은 이렇다. 책임질 나이 이전의 행동은 모두 타고난 것이나 길러진 것, 즉 본인이 통제할 수 없는 것의 결과다. 그러니 책임질 나이에 이른 아이의 학업 성취는 이후 삶에 대해 <strong>환경</strong>으로 보아야 한다. Roemer가 소개하는 Hufe et al.의 계산(어린 시절의 능력과 성취를 환경에 넣자 미국의 몫이 적어도 43%가 되었다)이 이 입장을 따른 것이다.</p>
+</section>
+<section id="id9">
+<h2>7. 함정 5 — 나이와 성별<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 7절(함정 5 — 나이와 성별)</p>
+<p>나이와 성별은 관찰하기 어렵지 않다. 문제는 <strong>어디에 두느냐</strong>다. Roemer and Trannoy (2016)는 이렇게 정리한다.</p>
+<ul class="simple">
+<li><p>나이와 성별을 본인 책임으로 보는 철학은 없다. 물음은 책임이 아니라 그 차이가 <strong>정당한가</strong>다.</p></li>
+<li><p>건강에서는 성별에 따른 수명 차이처럼 정책으로 없앨 수 없는 차이를 기회 불평등으로 보지 않을 수 있다. Jusot et al. (2013)에서는 건강의 설명된 분산 가운데 45%를 나이와 성별이 차지했다.</p></li>
+<li><p>소득에서는 성별 차이가 차별일 수 있다. 그렇다면 기회 불평등이다.</p></li>
+<li><p>나이는 다르다. 한 시점에 조사한 데이터에서는 젊은 사람이 나이 든 사람보다 적게 버는 것이 당연하다. 모두가 그 나이를 거치기 때문이다. 평생으로 보면 불평등이 아니다.</p></li>
+</ul>
+<p>네 가지로 해 본다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 나이 효과를 뺀 소득: 나이로 회귀한 예측값을 빼고 평균을 더한다</span>
+<span class="n">r_age</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s1">'로그소득 ~ 나이 + I(나이**2)'</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="n">d_adj</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">d_adj</span><span class="p">[</span><span class="s1">'로그소득'</span><span class="p">]</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'로그소득'</span><span class="p">]</span> <span class="o">-</span> <span class="n">r_age</span><span class="o">.</span><span class="n">fittedvalues</span> <span class="o">+</span> <span class="n">d</span><span class="p">[</span><span class="s1">'로그소득'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">d_adj</span><span class="p">[</span><span class="s1">'소득'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">d_adj</span><span class="p">[</span><span class="s1">'로그소득'</span><span class="p">])</span>
+
+<span class="n">trap5</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span>
+    <span class="s1">'성별 빼고(부모 학력, 도시)'</span><span class="p">:</span> <span class="n">iop_share</span><span class="p">(</span><span class="s1">'부모학력 + 도시'</span><span class="p">),</span>
+    <span class="s1">'성별 넣고(첫 계산)'</span><span class="p">:</span> <span class="n">summary</span><span class="p">[</span><span class="s1">'연구자의 첫 계산(부모 학력, 도시, 성별)'</span><span class="p">],</span>
+    <span class="s1">'나이도 환경으로'</span><span class="p">:</span> <span class="n">iop_share</span><span class="p">(</span><span class="n">obs</span> <span class="o">+</span> <span class="s1">' + 나이 + I(나이**2)'</span><span class="p">),</span>
+    <span class="s1">'나이 효과를 뺀 소득으로'</span><span class="p">:</span> <span class="n">iop_share</span><span class="p">(</span><span class="n">obs</span><span class="p">,</span> <span class="n">d_adj</span><span class="p">),</span>
+<span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'나이 효과를 빼기 전 MLD:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">mld</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'소득'</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">'  뺀 뒤:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">mld</span><span class="p">(</span><span class="n">d_adj</span><span class="p">[</span><span class="s1">'소득'</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">summary</span><span class="p">[</span><span class="s1">'나이도 환경으로'</span><span class="p">]</span> <span class="o">=</span> <span class="n">trap5</span><span class="p">[</span><span class="s1">'나이도 환경으로'</span><span class="p">]</span>
+<span class="n">summary</span><span class="p">[</span><span class="s1">'나이 효과를 뺀 소득으로'</span><span class="p">]</span> <span class="o">=</span> <span class="n">trap5</span><span class="p">[</span><span class="s1">'나이 효과를 뺀 소득으로'</span><span class="p">]</span>
+<span class="n">trap5</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>나이 효과를 빼기 전 MLD: 0.135   뺀 뒤: 0.13
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>성별 빼고(부모 학력, 도시)    0.352
+성별 넣고(첫 계산)         0.392
+나이도 환경으로            0.437
+나이 효과를 뺀 소득으로       0.411
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<ul class="simple">
+<li><p>성별을 환경에 넣느냐 마느냐로 몫이 몇 퍼센트포인트 달라진다. 소득의 성별 차이를 차별로 보느냐의 판단이다.</p></li>
+<li><p>나이를 환경으로 넣으면 몫이 커진다. 젊어서 적게 버는 것까지 불공정으로 집계한 것이다. 이것은 대부분의 사람이 받아들이기 어렵다.</p></li>
+<li><p>나이 효과를 뺀 소득으로 측정하면 전체 불평등(분모)이 줄어 몫이 조금 커진다. 나이로 생긴 불평등은 정당하다고 보고 판단에서 뺀 것이다.</p></li>
+</ul>
+<p>나이를 다루는 깔끔한 방법은 평생 소득을 사용하는 것이다. 8장에서 본 원 연구처럼 나이 폭을 좁히는 것(25~40살)도 한 방법이다. 어느 쪽이든 나이를 어떻게 처리했는지 밝혀야 다른 연구와 비교할 수 있다.</p>
+</section>
+<section id="id10">
+<h2>8. 함정 6 — 상관과 인과<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 8절(함정 6 — 상관과 인과)</p>
+<p>2절의 연구자는 “부모 학력이 1년 높으면 소득이 15% 가까이 높다”고 했다. 이것을 정책으로 해석하면 이렇게 된다. “부모 세대의 교육을 1년 늘리면 자녀 세대의 소득이 15% 가까이 오른다.”</p>
+<p>가상 사회에서는 이 정책을 실제로 해 볼 수 있다. 다른 모든 것(부모의 능력, 운, 노력의 개인차)을 그대로 두고 <strong>부모 학력만 2년 올린</strong> 사회를 다시 만든다. 부모 학력이 오르면 집안 재산, 자녀의 교육, 노력도 따라 바뀐다. 이 사회에서 그 연결은 인과로 만들었기 때문이다. 그러나 타고난 능력은 바뀌지 않는다. 능력은 부모 학력이 아니라 부모의 능력에서 오기 때문이다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d2</span> <span class="o">=</span> <span class="n">make_society</span><span class="p">(</span><span class="n">pe_shift</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>            <span class="c1"># 같은 사람들, 부모 학력만 2년 높다</span>
+<span class="n">causal</span> <span class="o">=</span> <span class="p">(</span><span class="n">d2</span><span class="p">[</span><span class="s1">'로그소득'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="s1">'로그소득'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="n">naive</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s1">'로그소득 ~ 부모학력'</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">'부모학력'</span><span class="p">]</span>
+<span class="n">coef</span> <span class="o">=</span> <span class="n">r_obs</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">'부모학력'</span><span class="p">]</span>
+<span class="n">trap6</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span>
+    <span class="s1">'단순 회귀 계수(부모 학력만)'</span><span class="p">:</span> <span class="n">naive</span><span class="p">,</span>
+    <span class="s1">'첫 계산의 계수(도시, 성별 통제)'</span><span class="p">:</span> <span class="n">coef</span><span class="p">,</span>
+    <span class="s1">'진짜 정책 효과(1년당)'</span><span class="p">:</span> <span class="n">causal</span><span class="p">,</span>
+    <span class="s1">'그 가운데 직접 효과'</span><span class="p">:</span> <span class="mf">.02</span><span class="p">,</span>
+    <span class="s1">'그 가운데 재산, 교육, 노력을 거친 효과'</span><span class="p">:</span> <span class="n">causal</span> <span class="o">-</span> <span class="mf">.02</span><span class="p">,</span>
+    <span class="s1">'계수 가운데 인과가 아닌 부분'</span><span class="p">:</span> <span class="n">coef</span> <span class="o">-</span> <span class="n">causal</span><span class="p">,</span>
+<span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'회귀 계수가 정책 효과보다 큰 정도:'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">coef</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">causal</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">:</span><span class="s1">.0%</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="n">trap6</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>회귀 계수가 정책 효과보다 큰 정도: 44%
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>단순 회귀 계수(부모 학력만)           0.138
+첫 계산의 계수(도시, 성별 통제)        0.136
+진짜 정책 효과(1년당)              0.094
+그 가운데 직접 효과                0.020
+그 가운데 재산, 교육, 노력을 거친 효과    0.074
+계수 가운데 인과가 아닌 부분           0.041
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 회귀 계수를 세 부분으로 나눈 막대</span>
+<span class="n">parts</span> <span class="o">=</span> <span class="p">[(</span><span class="s1">'직접 효과'</span><span class="p">,</span> <span class="mf">.02</span><span class="p">),</span> <span class="p">(</span><span class="s1">'재산, 교육, 노력을 거친 효과'</span><span class="p">,</span> <span class="n">causal</span> <span class="o">-</span> <span class="mf">.02</span><span class="p">),</span> <span class="p">(</span><span class="s1">'인과가 아닌 부분</span><span class="se">\n</span><span class="s1">(타고난 능력)'</span><span class="p">,</span> <span class="n">coef</span> <span class="o">-</span> <span class="n">causal</span><span class="p">)]</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.5</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">))</span>
+<span class="n">left</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">v</span><span class="p">),</span> <span class="n">c</span><span class="p">,</span> <span class="n">tc</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="p">[</span><span class="s1">'#2171B5'</span><span class="p">,</span> <span class="s1">'#6BAED6'</span><span class="p">,</span> <span class="s1">'#BDD7EE'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'white'</span><span class="p">,</span> <span class="s1">'black'</span><span class="p">,</span> <span class="s1">'black'</span><span class="p">]):</span>   <span class="c1"># 막대 색, 글자 색</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="n">left</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">.56</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">left</span> <span class="o">+</span> <span class="n">v</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">7.5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">tc</span><span class="p">)</span>
+    <span class="n">left</span> <span class="o">+=</span> <span class="n">v</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([]);</span> <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[</span><span class="s1">'left'</span><span class="p">]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'로그 소득에 주는 효과(부모 학력 1년당)'</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">.15</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/515a36afdc3d4abc0631af3f1d81aeb33e1aa83fe8c7f127338359025fd87746.png" src="../_images/515a36afdc3d4abc0631af3f1d81aeb33e1aa83fe8c7f127338359025fd87746.png" />
+</div>
+</div>
+<p>회귀 계수 0.14 가운데 정책으로 움직일 수 있는 것은 0.09다. 나머지 0.04는 타고난 능력처럼 부모 학력과 <strong>함께 가지만 부모 학력이 만들지 않은</strong> 것의 효과다. 부모 학력을 정책으로 올려도 그 부분은 따라 오르지 않는다. 회귀 계수로 정책 효과를 예측하면 44% 크게 잡는다.</p>
+<p>진짜 정책 효과 0.09도 대부분은 직접 효과(0.02)가 아니라 집안 재산, 자녀의 교육, 노력을 거쳐 나온다. 이 사회는 그 연결이 인과가 되도록 만들었다. 현실에서 부모의 교육을 늘렸을 때 집안 재산이나 자녀의 교육이 정말 따라 늘어나는지는 따로 확인해야 하는 물음이다.</p>
+<p>그렇다면 2절의 기회 불평등 몫도 틀린 것일까? Roemer and Trannoy (2016)의 답은 “아니다”다. 기회 불평등을 <strong>측정하는</strong> 데는 상관으로 충분하다. 부모 학력이 높은 집의 자녀가 많이 버는 까닭이 유전이든 재산이든 교육이든, 본인이 선택할 수 없는 것 때문에 소득이 달라진다는 사실은 그대로다. 하지만 <strong>무엇을 해야 하는지</strong>를 말하려면 인과가 필요하다. 까닭이 유전이면 처방이 다르고, 재산이면 또 다르다. 원인을 가리는 데는 실험이나 자연 실험이 필요하다.</p>
+</section>
+<section id="id11">
+<h2>9. 한눈에 보기<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 9절(한눈에 보기)</p>
+<p>같은 사회를 측정한 몫들을 한 그림에 모은다. 진짜 답, 즉 책임질 나이 이전의 모든 것(성별, 부모 학력, 도시, 재산, 능력, 교육)을 환경으로 넣은 값을 함께 그린다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">truth</span> <span class="o">=</span> <span class="n">iop_share</span><span class="p">(</span><span class="n">obs</span> <span class="o">+</span> <span class="s1">' + 재산 + 능력 + 교육'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'책임질 나이 이전의 모든 환경을 넣은 몫:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">truth</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'가장 작은 값:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">'  가장 큰 값:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.5</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">s</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'#9ECAE1'</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">.56</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">.6</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">values</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">v</span> <span class="o">-</span> <span class="mf">.8</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s1">.1%</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s1">'right'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">7.5</span><span class="p">)</span>   <span class="c1"># 값은 막대 안쪽 끝에</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">truth</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">.9</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="s1">'--'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">truth</span> <span class="o">-</span> <span class="mf">.8</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'책임질 나이 이전의</span><span class="se">\n</span><span class="s1">모든 환경 </span><span class="si">{</span><span class="n">truth</span><span class="si">:</span><span class="s1">.1%</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s1">'right'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">7.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span><span class="n">PercentFormatter</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="n">decimals</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">68</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'기회 불평등 몫(MLD)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">();</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>책임질 나이 이전의 모든 환경을 넣은 몫: 0.555
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>가장 작은 값: 0.083   가장 큰 값: 0.535
+</pre></div>
+</div>
+<img alt="../_images/3117d8836eee333b57b6b0323d2d63de9f919b5a40bee54a6bb93b5ada3926d6.png" src="../_images/3117d8836eee333b57b6b0323d2d63de9f919b5a40bee54a6bb93b5ada3926d6.png" />
+</div>
+</div>
+<p>같은 사회인데도 몫이 8%에서 50%를 넘는 값까지 흩어진다. 흩어진 까닭은 두 가지다.</p>
+<ol class="arabic simple">
+<li><p><strong>데이터의 한계</strong> — 관찰하지 못한 환경(3절), 잘못 측정한 노력(5절). 데이터를 더 잘 모으면 줄일 수 있다.</p></li>
+<li><p><strong>판단의 차이</strong> — 환경이 만든 노력(4절), 교육(6절), 나이와 성별(7절)을 어느 쪽에 두느냐. 데이터를 아무리 잘 모아도 남는다. 연구자가 할 일은 판단을 숨기지 않고 밝히는 것이다.</p></li>
+</ol>
+<p>그리고 어떤 몫도 그 자체로는 정책 처방이 아니다(8절).</p>
+</section>
+<section id="id12">
+<h2>10. 생각해 볼 것<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 3절, 5절, 6절, 7절, 8절</p>
+<ol class="arabic simple">
+<li><p>1절의 소득식에서 타고난 능력의 계수를 0.12에서 0.24로 올리고 다시 실행해 보자. 3절의 부모 학력 계수와 8절의 정책 효과의 차이는 어떻게 변하는가?</p></li>
+<li><p>5절에서 근로 시간에 섞인 운의 크기(<code class="docutils literal notranslate"><span class="pre">1.5</span> <span class="pre">*</span> <span class="pre">shock</span></code>)를 0.5와 3으로 바꿔 보자. Barry 몫은 어느 쪽으로 움직이는가? 운이 0이면 어떻게 되는가?</p></li>
+<li><p>6절에서 교육 연수 가운데 일부(예: 대학 교육)만 노력으로 보는 방법을 생각해 보자. 교육 연수를 “12년까지”와 “12년을 넘는 부분”으로 나눠 앞의 것은 환경, 뒤의 것은 노력으로 다뤄 보자.</p></li>
+<li><p>7절에서 성별에 따른 소득 차이 0.20 가운데 절반은 차별이고 절반은 본인이 선택한 직업이나 근로 시간의 차이라면, 성별을 어떻게 다뤄야 할까?</p></li>
+<li><p>8절에서 부모 학력 대신 집안 재산을 정책으로 올리는 사회를 만들어 보자(<code class="docutils literal notranslate"><span class="pre">make_society</span></code>에 재산을 더하는 인자를 넣는다). 재산의 회귀 계수와 진짜 정책 효과는 얼마나 다른가?</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./09-pitfalls"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">9장 측정의 함정</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../10-income/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">10장 소득: 나라마다 얼마나 다른가</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">준비 — 패키지와 글꼴</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1. 가상 사회 만들기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2. 연구자의 첫 계산</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3. 함정 1 — 관찰하지 못한 환경</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">4. 함정 2 — 환경이 노력을 바꿀 때</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">5. 함정 3 — 노력을 잘못 측정하면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">6. 함정 4 — 교육 연수는 노력인가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">7. 함정 5 — 나이와 성별</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">8. 함정 6 — 상관과 인과</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">9. 한눈에 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">10. 생각해 볼 것</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선</p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
